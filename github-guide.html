@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自己把網頁放上網：GitHub 圖文步驟</title>
+<style>
+:root{--bg:#f3f8fd;--card:#fff;--ink:#23303f;--sub:#62707f;--line:#d3e1f0;--main:#2563a8;--soft:#e1edf9;--ok:#1f7a4d;--warn:#b4572f}
+@media(prefers-color-scheme:dark){:root{--bg:#10151c;--card:#19212b;--ink:#e8eef5;--sub:#9fb0c2;--line:#2a3745;--main:#6fa8e8;--soft:#1f2c3b;--ok:#5fcf97;--warn:#f0a070}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.75;font-size:17px}
+main{max-width:720px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.45rem;margin:0 0 6px}
+.lead{color:var(--sub);margin:0 0 18px}
+.box{background:var(--soft);border-radius:14px;padding:12px 14px;margin:12px 0}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:16px 0}
+.step h2{font-size:1.15rem;margin:0 0 6px;display:flex;gap:10px;align-items:center}
+.n{min-width:34px;height:34px;border-radius:50%;background:var(--main);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.step p{margin:6px 0}
+.mock{margin:10px 0;padding:12px;border:1px dashed var(--line);border-radius:12px;background:var(--bg);font-size:.95rem}
+.btn{display:inline-block;padding:6px 14px;border-radius:8px;background:#2da44e;color:#fff;font-weight:700;font-size:.95rem}
+.btn.g{background:#eaeef2;color:#24292f;border:1px solid #d0d7de}
+.inp{display:inline-block;padding:6px 12px;border:2px solid var(--main);border-radius:8px;background:var(--card);font-family:monospace}
+.tag{display:inline-block;padding:1px 8px;border-radius:6px;background:var(--soft);font-weight:700}
+.ok{color:var(--ok);font-weight:700}
+.warn{color:var(--warn);font-weight:700}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:700}
+code{background:var(--soft);padding:1px 6px;border-radius:6px;word-break:break-all}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>自己把網頁放上網（GitHub）</h1>
+<p class="lead">學會一次，以後不用靠別人。全部免費，大約 10 分鐘。建議用電腦做，手機也可以。</p>
+
+<div class="box"><b>先想清楚：</b>GitHub 就像一個免費的網路櫃子。你把網頁檔放進去，它就給你一個網址，大家都能點開看。檔案是「放進去」，不是「安裝」。</div>
+
+<section class="step">
+<h2><span class="n">0</span>準備好兩樣東西</h2>
+<p>① 一個 email（註冊用）。② 要放上網的網頁檔（副檔名 <code>.html</code>）。</p>
+<p>網頁檔先存在手機或電腦裡就好。</p>
+</section>
+
+<section class="step">
+<h2><span class="n">1</span>註冊 GitHub 帳號</h2>
+<p>打開 <code>github.com</code>，按右上角 <span class="btn g">Sign up</span>，輸入 email、設密碼、取一個帳號名稱。</p>
+<div class="mock">帳號名稱就是你以後的網址，例如取名 <span class="tag">myname123</span>，網址就是 <code>myname123.github.io</code>。<br><span class="warn">取名時想清楚，用英文和數字，不要有空格。</span></div>
+<p>註冊完到信箱收驗證信，按信裡的連結確認。</p>
+</section>
+
+<section class="step">
+<h2><span class="n">2</span>建立你的網站櫃子</h2>
+<p>登入後，按右上角的 <span class="tag">＋</span>，選 <span class="tag">New repository</span>。</p>
+<div class="mock">
+Repository name：<span class="inp">你的帳號.github.io</span><br><br>
+選 <b>Public</b>（公開）<br><br>
+<span class="btn">Create repository</span>
+</div>
+<p><span class="warn">名稱一定要是「你的帳號.github.io」，一個字都不能錯。</span>前面的帳號要跟你註冊的一模一樣。</p>
+</section>
+
+<section class="step">
+<h2><span class="n">3</span>把網頁檔放進去</h2>
+<p>進入剛建好的櫃子，按 <span class="btn g">Add file</span> → <span class="tag">Upload files</span>。</p>
+<p>把 <code>.html</code> 檔拖進去（手機就按「choose your files」選檔案）。</p>
+<div class="box"><b>檔名要這樣取：</b><br>
+第一個網頁取名 <code>index.html</code>，它會變成首頁，網址最短。<br>
+其他網頁可以取別的英文名，例如 <code>videos.html</code>。</div>
+<p>檔案出現在清單後，往下捲，按綠色的 <span class="btn">Commit changes</span>。</p>
+</section>
+
+<section class="step">
+<h2><span class="n">4</span>打開網站的開關</h2>
+<p>在櫃子裡按上方的 <span class="tag">Settings</span> → 左邊選 <span class="tag">Pages</span>。</p>
+<div class="mock">
+Source：選 <b>Deploy from a branch</b><br>
+Branch：選 <b>main</b>，資料夾選 <b>/ (root)</b><br>
+按 <span class="btn g">Save</span>
+</div>
+<p>名稱是「帳號.github.io」的櫃子，通常會自動打開，如果上面已經顯示網址，這一步可以略過。</p>
+</section>
+
+<section class="step">
+<h2><span class="n">5</span>等 1～2 分鐘，打開看看</h2>
+<p>網址是：</p>
+<div class="mock"><code>https://你的帳號.github.io</code>（放了 index.html）<br><code>https://你的帳號.github.io/videos.html</code>（放了其他檔名）</div>
+<p class="ok">看得到網頁，就成功了！</p>
+</section>
+
+<section class="step">
+<h2><span class="n">6</span>以後要更新怎麼辦</h2>
+<p>拿到新版網頁檔，檔名取成跟舊的<b>一模一樣</b>，再做一次第 3 步（Upload files → Commit changes）。同名檔案會直接蓋掉舊的。</p>
+<p>更新後如果看到的還是舊的，等 1～2 分鐘，再把瀏覽器重新整理。</p>
+</section>
+
+<details>
+<summary>卡住了？看這裡</summary>
+<p><b>打開網址出現 404：</b>① 檢查櫃子名稱是不是「帳號.github.io」。② 檢查櫃子是不是 Public。③ 檢查檔名是不是 <code>index.html</code>（不是 index.html.txt）。④ 再等 2 分鐘。</p>
+<p><b>找不到 Upload files：</b>先進到櫃子最上層，按 Add file，會看到。</p>
+<p><b>不小心傳錯檔：</b>再傳一次同名的正確檔就行，不會壞掉。</p>
+<p><b>用手機操作很難按：</b>改用電腦會輕鬆很多。</p>
+</details>
+
+<details>
+<summary>放上網之前想一下</summary>
+<p>GitHub Pages 的網站是公開的，任何人拿到網址都看得到。放之前確認：網頁裡沒有個人資料、密碼，也沒有不能對外公開的內容。</p>
+</details>
+</main>
+</body>
+</html>
