@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maya 錄音機</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Maya 錄音機">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f4725c">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  :root { --main:#f4725c; --main-dark:#d9553f; --bg:#fbf6f2; --card:#fff; --ink:#2d2a28; --soft:#8a817b; --line:#eee3dc; --ok:#2f9e6e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif; background:var(--bg); color:var(--ink); font-size:17px; padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+  header { padding:18px 18px 6px; display:flex; align-items:center; gap:10px; }
+  header h1 { font-size:24px; margin:0; }
+  header img { width:34px; height:34px; border-radius:9px; }
+  main { max-width:760px; margin:0 auto; padding:0 14px 60px; }
+  .card { background:var(--card); border-radius:18px; padding:16px; margin:12px 0; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:520px){ .grid2 { grid-template-columns:1fr; } }
+  button, .btn { font:inherit; border:none; border-radius:12px; padding:10px 14px; background:#f3ece7; color:var(--ink); cursor:pointer; }
+  button:disabled { opacity:.45; cursor:default; }
+  .primary { background:var(--main); color:#fff; }
+  .danger { background:#fde8e4; color:#b4321c; }
+  .big { width:100%; padding:22px 16px; font-size:20px; border-radius:16px; display:flex; align-items:center; justify-content:center; gap:10px; }
+  .rec { background:var(--main); color:#fff; }
+  .rec.on { background:#c62828; animation:pulse 1.4s infinite; }
+  @keyframes pulse { 50% { opacity:.75; } }
+  .imp { background:#5cc6a4; color:#fff; position:relative; overflow:hidden; }
+  .imp input { position:absolute; inset:0; opacity:0; cursor:pointer; }
+  .seg { display:inline-flex; background:#f3ece7; border-radius:12px; padding:3px; }
+  .seg button { background:transparent; padding:8px 12px; font-size:15px; }
+  .seg button.sel { background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.1); }
+  .timer { font-variant-numeric:tabular-nums; font-size:28px; text-align:center; margin:8px 0 0; }
+  .live { white-space:pre-wrap; background:#fbf8f6; border-radius:12px; padding:12px; min-height:60px; margin-top:10px; line-height:1.7; }
+  .hint { color:var(--soft); font-size:14px; line-height:1.6; }
+  select, input[type=text], input[type=search] { font:inherit; padding:9px 10px; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); }
+  input[type=search] { width:100%; }
+  .bar { height:8px; background:#f3ece7; border-radius:9px; overflow:hidden; margin-top:8px; }
+  .bar div { height:100%; width:0; background:var(--main); transition:width .3s; }
+  .list { list-style:none; padding:0; margin:10px 0 0; }
+  .list li { padding:12px 6px; border-bottom:1px solid var(--line); display:flex; gap:12px; align-items:center; cursor:pointer; }
+  .list li:last-child { border-bottom:none; }
+  .ico { width:40px; height:40px; border-radius:11px; display:flex; align-items:center; justify-content:center; font-size:20px; flex:none; }
+  .ico.rec { background:#fde3dd; } .ico.audio { background:#dff4ec; } .ico.video { background:#e3e6fb; }
+  .meta { flex:1; min-width:0; }
+  .name { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .sub { color:var(--soft); font-size:13px; margin-top:2px; }
+  .tag { font-size:12px; padding:2px 8px; border-radius:20px; background:#f3ece7; color:var(--soft); flex:none; }
+  .tag.done { background:#dff4ec; color:var(--ok); }
+  #detail h2 { font-size:19px; margin:0 0 10px; }
+  #detail audio, #detail video { width:100%; margin:8px 0; border-radius:12px; }
+  textarea { width:100%; min-height:260px; font:inherit; line-height:1.8; padding:12px; border:1px solid var(--line); border-radius:12px; }
+  .empty { text-align:center; color:var(--soft); padding:24px 0; }
+  .toast { position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translateX(-50%); background:#2d2a28; color:#fff; padding:10px 16px; border-radius:12px; font-size:15px; opacity:0; transition:opacity .3s; pointer-events:none; z-index:9; max-width:90%; }
+  .toast.show { opacity:.95; }
+  details summary { cursor:pointer; color:var(--soft); }
+  .warn { background:#fff6e0; border-radius:12px; padding:10px 12px; font-size:14px; line-height:1.6; }
+</style>
+</head>
+<body>
+<header><img src="icon-192.png" alt=""><h1>Maya 錄音機</h1></header>
+<main>
+
+  <section class="card">
+    <div class="row" style="justify-content:space-between">
+      <strong>錄音</strong>
+      <div class="seg" id="modeSeg">
+        <button data-mode="after" class="sel">錄完再轉</button>
+        <button data-mode="live">邊錄邊出字</button>
+      </div>
+    </div>
+    <div style="margin-top:12px"><button class="big rec" id="recBtn">🎙️ 開始錄音</button></div>
+    <div class="timer" id="timer" hidden>00:00</div>
+    <div class="live" id="liveText" hidden></div>
+    <p class="hint" id="recHint">錄音時請不要鎖螢幕或切到別的 App，iPhone 會把錄音停掉。</p>
+  </section>
+
+  <section class="card">
+    <strong>匯入</strong>
+    <div style="margin-top:12px">
+      <label class="big imp btn">📂 匯入 MP3、錄音檔或影片
+        <input type="file" id="fileInput" accept="audio/*,video/*,.mp3,.m4a,.wav,.aac,.ogg,.flac,.mp4,.mov,.m4v,.webm" multiple>
+      </label>
+    </div>
+    <p class="hint">匯入後會自動轉逐字稿。檔案只存在這台裝置上，不會上傳。</p>
+  </section>
+
+  <section class="card">
+    <strong>轉文字設定</strong>
+    <div class="grid2" style="margin-top:10px">
+      <label class="hint">辨識模型<br>
+        <select id="modelSel" style="width:100%">
+          <option value="onnx-community/whisper-base">快速（約 100 MB，手機建議）</option>
+          <option value="onnx-community/whisper-small">標準（約 250～400 MB，比較準）</option>
+          <option value="onnx-community/whisper-large-v3-turbo">最準（約 600～800 MB，Mac 用）</option>
+        </select>
+      </label>
+      <label class="hint">說話的語言<br>
+        <select id="langSel" style="width:100%">
+          <option value="chinese">中文</option>
+          <option value="english">英文</option>
+          <option value="japanese">日文</option>
+          <option value="auto">自動判斷</option>
+        </select>
+      </label>
+    </div>
+    <label class="row hint" style="margin-top:10px"><input type="checkbox" id="tradChk" checked> 自動轉成繁體（台灣用詞）</label>
+    <div class="row" style="margin-top:10px">
+      <button id="loadBtn">先下載模型</button>
+      <span class="hint" id="modelStatus">模型還沒下載。第一次轉文字時會自動下載，之後就存在這台裝置。</span>
+    </div>
+    <div class="bar" id="dlBar" hidden><div></div></div>
+  </section>
+
+  <section class="card" id="detail" hidden></section>
+
+  <section class="card">
+    <div class="row" style="justify-content:space-between">
+      <strong>我的音訊</strong>
+      <span class="hint" id="countInfo"></span>
+    </div>
+    <div style="margin-top:10px"><input type="search" id="searchBox" placeholder="搜尋檔名或逐字稿內容"></div>
+    <div class="row" style="margin-top:10px">
+      <select id="sortSel"><option value="new">由新到舊</option><option value="old">由舊到新</option><option value="name">依檔名</option></select>
+      <select id="typeSel"><option value="all">所有類型</option><option value="rec">錄音</option><option value="audio">音訊檔</option><option value="video">影片</option></select>
+    </div>
+    <ul class="list" id="list"></ul>
+    <details style="margin-top:12px"><summary>關於存檔（請看一下）</summary>
+      <p class="hint">錄音和逐字稿存在這個網頁的「瀏覽器空間」裡，只有這台裝置看得到。iPhone 空間不夠時，系統可能會清掉網頁資料，所以重要的錄音請按「存音檔」存到「檔案」App，逐字稿按「存逐字稿」。</p>
+      <p class="hint" id="storageInfo"></p>
+    </details>
+  </section>
+
+</main>
+<div class="toast" id="toast"></div>
+<script src="opencc-cn2t.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
