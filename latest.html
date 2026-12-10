@@ -20,7 +20,6 @@ a.btn:active{opacity:.85}
 img,video,iframe{max-width:100%;border-radius:12px}
 .sec{font-size:1.05rem;color:var(--sub);margin:22px 0 4px;font-weight:600}
 .until{color:#b0552a;font-size:.9rem;font-weight:600}
-.empty{color:var(--sub)}
 .foot{margin-top:28px;color:var(--sub);font-size:.9rem}
 .foot a{color:var(--main)}
 </style>
@@ -32,16 +31,13 @@ img,video,iframe{max-width:100%;border-radius:12px}
 
 <p class="date">更新日期：2026-12-10</p>
 
-<!-- ===== 限時分享：每一則用一個 box，data-end 寫截止日期，過了那天會自動藏起來 ===== -->
+<!-- ===== 限時分享：一則一個 box，過期了自己刪掉或換掉 ===== -->
 <h2 class="sec">⏳ 限時分享</h2>
-<div id="limited">
-<div class="box" data-end="2026-12-31">
+<p class="until">貼文出現 7 日內領取</p>
+<div class="box">
 <h2>內容更新中</h2>
-<p class="until"></p>
 <p>限時要分享的東西很快就會放上來。</p>
 </div>
-</div>
-<p id="nolimited" class="empty" hidden>目前沒有限時分享，下次再來看看。</p>
 
 <!-- ===== 持續分享：一直放著的內容，一則一個 box ===== -->
 <h2 class="sec">🌱 持續分享</h2>
@@ -50,18 +46,6 @@ img,video,iframe{max-width:100%;border-radius:12px}
 <p>會一直放著的分享很快就會放上來。</p>
 </div>
 <!-- ===== 要換內容，只改到這裡 ===== -->
-
-<script>
-(function(){
-  var today=new Date(); today.setHours(0,0,0,0); var left=0;
-  document.querySelectorAll('#limited [data-end]').forEach(function(b){
-    var d=new Date(b.getAttribute('data-end')+'T23:59:59');
-    if(isNaN(d)||d<today){b.hidden=true;return;}
-    left++; var u=b.querySelector('.until'); if(u)u.textContent='分享到 '+b.getAttribute('data-end')+' 為止';
-  });
-  if(!left)document.getElementById('nolimited').hidden=false;
-})();
-</script>
 
 <p class="foot">← <a href="https://mayamylika.github.io/post-archive/my.html">回到甯進行式</a></p>
 </main>
