@@ -20,7 +20,8 @@ a.card:active{background:var(--soft)}
 a.card b{display:block;font-size:1.15rem;color:var(--main)}
 a.card span{color:var(--sub);font-size:.95rem}
 .intro{color:var(--sub);margin:0 0 10px}
-a.btn{display:inline-block;background:var(--main);color:#fff;text-decoration:none;border-radius:12px;padding:8px 16px;margin:4px 0 10px}
+a.btn,.btn{display:inline-block;background:var(--main);color:#fff;text-decoration:none;border-radius:12px;padding:8px 16px;margin:4px 0 10px}
+.btn.off{background:#9aa8b6}
 .why{background:var(--soft);border-radius:12px;padding:10px 12px}
 iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
 .foot{margin-top:28px;color:var(--sub);font-size:.9rem}
@@ -34,64 +35,25 @@ iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
 
 <p class="intro">每一首歌，都是一段我想說的話。</p>
 
-<!-- ===== 每首歌一個 box：改歌名、播放連結、理念 ===== -->
+<!-- ===== 每首歌一個 box：改歌名、播放連結（把 span 換成 <a class="btn" href="網址">▶ 播放</a>）、理念 ===== -->
 <div class="box">
-<h2>第 1 首・（歌名待補）</h2>
-<a class="btn" href="https://www.youtube.com/watch?list=PLDTJLWFjnv_o&index=1">▶ 播放</a>
+<h2>《我只會聊天》</h2>
+<span class="btn off">▶ 播放連結待補</span>
 <p class="why"><b>我為什麼寫這首歌</b><br>（理念撰寫中）</p>
 </div>
 <div class="box">
-<h2>第 2 首・（歌名待補）</h2>
-<a class="btn" href="https://www.youtube.com/watch?list=PLDTJLWFjnv_o&index=2">▶ 播放</a>
+<h2>《閻羅王》</h2>
+<span class="btn off">▶ 播放連結待補</span>
 <p class="why"><b>我為什麼寫這首歌</b><br>（理念撰寫中）</p>
 </div>
 <div class="box">
-<h2>第 3 首・（歌名待補）</h2>
-<a class="btn" href="https://www.youtube.com/watch?list=PLDTJLWFjnv_o&index=3">▶ 播放</a>
-<p class="why"><b>我為什麼寫這首歌</b><br>（理念撰寫中）</p>
-</div>
-<div class="box">
-<h2>第 4 首・（歌名待補）</h2>
-<a class="btn" href="https://www.youtube.com/watch?list=PLDTJLWFjnv_o&index=4">▶ 播放</a>
-<p class="why"><b>我為什麼寫這首歌</b><br>（理念撰寫中）</p>
-</div>
-<div class="box">
-<h2>第 5 首・（歌名待補）</h2>
-<a class="btn" href="https://www.youtube.com/watch?list=PLDTJLWFjnv_o&index=5">▶ 播放</a>
-<p class="why"><b>我為什麼寫這首歌</b><br>（理念撰寫中）</p>
-</div>
-<div class="box">
-<h2>第 6 首・（歌名待補）</h2>
-<a class="btn" href="https://www.youtube.com/watch?list=PLDTJLWFjnv_o&index=6">▶ 播放</a>
-<p class="why"><b>我為什麼寫這首歌</b><br>（理念撰寫中）</p>
-</div>
-<div class="box">
-<h2>第 7 首・（歌名待補）</h2>
-<a class="btn" href="https://www.youtube.com/watch?list=PLDTJLWFjnv_o&index=7">▶ 播放</a>
-<p class="why"><b>我為什麼寫這首歌</b><br>（理念撰寫中）</p>
-</div>
-<div class="box">
-<h2>第 8 首・（歌名待補）</h2>
-<a class="btn" href="https://www.youtube.com/watch?list=PLDTJLWFjnv_o&index=8">▶ 播放</a>
-<p class="why"><b>我為什麼寫這首歌</b><br>（理念撰寫中）</p>
-</div>
-<div class="box">
-<h2>第 9 首・（歌名待補）</h2>
-<a class="btn" href="https://www.youtube.com/watch?list=PLDTJLWFjnv_o&index=9">▶ 播放</a>
-<p class="why"><b>我為什麼寫這首歌</b><br>（理念撰寫中）</p>
-</div>
-<div class="box">
-<h2>第 10 首・（歌名待補）</h2>
-<a class="btn" href="https://www.youtube.com/watch?list=PLDTJLWFjnv_o&index=10">▶ 播放</a>
-<p class="why"><b>我為什麼寫這首歌</b><br>（理念撰寫中）</p>
-</div>
-<div class="box">
-<h2>第 11 首・（歌名待補）</h2>
-<a class="btn" href="https://www.youtube.com/watch?list=PLDTJLWFjnv_o&index=11">▶ 播放</a>
+<h2>《蓋了一座城》</h2>
+<span class="btn off">▶ 播放連結待補</span>
 <p class="why"><b>我為什麼寫這首歌</b><br>（理念撰寫中）</p>
 </div>
 
-<a class="card" href="https://youtube.com/playlist?list=PLDTJLWFjnv_o"><b>整個歌單一次聽</b><span>YouTube 播放清單「用 AI 開心唱歌」</span></a>
+<h2 class="sec">🎧 其他歌</h2>
+<a class="card" href="https://youtube.com/playlist?list=PLDTJLWFjnv_o"><b>用 AI 開心唱歌（播放清單）</b><span>YouTube 播放清單，點進去聽</span></a>
 <!-- ===== 要換內容，只改到這裡 ===== -->
 
 <p class="foot">← <a href="https://mayamylika.github.io/post-archive/my.html">回到甯進行式</a></p>
