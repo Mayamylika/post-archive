@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MayaMylika・社群入口｜甯靜馨室</title>
+<style>
+:root{--bg:#ffffff;--card:#ffffff;--ink:#2a2d45;--sub:#6b6f8c;--line:#ece8f6}
+html[data-theme="dark"]{--bg:#16204a;--card:#212c62;--ink:#f5f3ff;--sub:#b8bfe6;--line:#33407a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.7;font-size:18px}
+main{max-width:560px;margin:0 auto;padding:18px 16px 50px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.mbt{display:inline-block;font-size:12px;font-weight:800;color:#fff;padding:3px 12px;border-radius:999px;background:linear-gradient(90deg,#d6457a,#ab45c0,#7656dc,#3a78dc)}
+.theme{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:14px;cursor:pointer}
+.logo{display:block;width:120px;height:120px;margin:4px auto 10px;border-radius:18px}
+h1{text-align:center;font-size:1.7rem;margin:0;letter-spacing:.12em}
+.lead{text-align:center;color:var(--sub);margin:2px 0 26px}
+a.go{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:14px 0;background:var(--c1)}
+a.go .ic{flex:0 0 46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;background:var(--c2);color:#fff}
+a.go b{display:block;font-size:1.15rem;color:var(--c2)}
+a.go span{display:block;color:var(--sub);font-size:.92rem}
+a.go:active{filter:brightness(.96)}
+html[data-theme="dark"] a.go{background:var(--card)}
+html[data-theme="dark"] a.go b{color:#fff}
+a.go.soon{opacity:.55;pointer-events:none}
+.fb{--c1:#dbe9fe;--c2:#3a78dc}
+.c2{--c1:#d8f5e5;--c2:#24935f}
+.c3{--c1:#ebe3ff;--c2:#7656dc}
+.c4{--c1:#fde2ea;--c2:#d6457a}
+.wm{text-align:center;color:var(--sub);font-size:.85rem;margin-top:34px;letter-spacing:.05em}
+</style>
+<script>try{if(localStorage.getItem('mf-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<main>
+<div class="top"><span class="mbt">MayaMylika</span><button class="theme" id="tg">☾ 深色</button></div>
+
+<img class="logo" src="logo.png" alt="甯靜馨室">
+<h1>甯靜馨室</h1>
+<p class="lead">MayaMylika 社群入口<br>選一個地方，我們在那裡見</p>
+
+<!-- ===== 要換去處，只改這一段：一個去處一個 <a>。網址還沒有就保持 class 有 soon ===== -->
+
+<a class="go fb soon" href="#">
+<div class="ic">f</div>
+<div><b>臉書社群</b><span>主要聚會的地方（即將開放）</span></div>
+</a>
+
+<a class="go c2 soon" href="#">
+<div class="ic">💬</div>
+<div><b>第二個社群</b><span>臉書打不開時來這裡（即將開放）</span></div>
+</a>
+
+<a class="go c3" href="https://mayamylika.github.io/post-archive/">
+<div class="ic">📚</div>
+<div><b>貼文存檔</b><span>以前的貼文，一篇一篇找得到</span></div>
+</a>
+
+<a class="go c4" href="https://mayamylika.github.io/post-archive/my.html">
+<div class="ic">🔗</div>
+<div><b>甯進行式</b><span>我分享的所有連結</span></div>
+</a>
+
+<!-- ===== 只改到這裡 ===== -->
+
+<p class="wm">＋−◎★→MayaMylika←★◎−＋</p>
+</main>
+<script>
+var tg=document.getElementById('tg');
+function paint(){tg.textContent=document.documentElement.dataset.theme==='dark'?'☀ 淺色':'☾ 深色'}
+tg.onclick=function(){var d=document.documentElement.dataset.theme==='dark';document.documentElement.dataset.theme=d?'':'dark';try{localStorage.setItem('mf-theme',d?'light':'dark')}catch(e){}paint()};paint();
+</script>
+</body>
+</html>
