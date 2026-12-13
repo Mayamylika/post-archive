@@ -131,10 +131,10 @@
      "pic": "img/maya/s06.jpg"
     },
     {
-     "name": "自己把網頁放上網",
-     "line": "一步一步的圖文教學",
-     "icon": "🌐",
-     "href": "https://mayamylika.github.io/post-archive/github-guide.html",
+     "name": "電腦小知識",
+     "line": "電腦和 AI 的小常識",
+     "icon": "💻",
+     "href": "tech.html",
      "pic": "img/maya/s05.jpg"
     }
    ],
