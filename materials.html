@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>永久免費分享｜甯靜馨室</title>
+<link rel="icon" href="favicon.png">
+<!-- 這是「佔位頁」。檔名固定不改；要開放時，用做好的同名檔整個覆蓋這一頁，再把 sections.json 這一格的 open 改成 true。 -->
+<style>
+:root{--bg:#f7f6fc;--bg2:#eef1fb;--ink:#1f2550;--sub:#5d648c;--line:#e2e1f0;--gold:#b88a1c;--glass:rgba(255,255,255,.8)}
+html.dark{--bg:#16204a;--bg2:#101838;--ink:#f5f3ff;--sub:#c3c9ee;--line:#33407a;--gold:#ffd77a;--glass:rgba(22,32,74,.72)}
+*{box-sizing:border-box}html{background:var(--bg2)}
+body{margin:0;color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.75;font-size:18px;min-height:100vh;
+ background:radial-gradient(1000px 500px at 80% -10%,rgba(255,215,122,.14),transparent 60%),radial-gradient(800px 500px at -10% 30%,rgba(118,86,220,.16),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2))}
+header{position:sticky;top:0;background:var(--glass);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:1080px;margin:0 auto;padding:0 18px;display:flex;align-items:center;gap:10px;height:62px}
+.bar img{width:34px;height:34px;border-radius:9px}.bar b{letter-spacing:.16em;font-size:1.45rem;font-weight:900}
+.bar .sp{flex:1}.bar a{color:var(--sub);text-decoration:none;font-size:.95rem}
+.theme{margin-left:12px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:5px 12px;font-size:.85rem;cursor:pointer}
+main{max-width:620px;margin:0 auto;padding:56px 18px;text-align:center}
+main img{width:180px;height:180px;border-radius:50%;object-fit:cover;border:4px solid #ffe7a8;background:#fff;box-shadow:0 14px 40px rgba(0,0,0,.3)}
+h1{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-size:2rem;margin:22px 0 6px;letter-spacing:.08em}
+.line{color:var(--sub);margin:0 0 6px}
+.soon{display:inline-block;margin:14px 0 26px;padding:4px 16px;border-radius:99px;border:1px dashed var(--gold);color:var(--gold);font-weight:700}
+.home{display:inline-block;text-decoration:none;font-weight:700;padding:12px 26px;border-radius:14px;background:linear-gradient(135deg,#ffe28a,#ffc95c);color:#3d2f00}
+footer{text-align:center;color:var(--sub);font-size:.9rem;padding:30px 0 40px}footer div{color:var(--gold);letter-spacing:.12em;font-weight:700}
+.bar img{width:38px;height:38px;border-radius:11px;background:#fff;padding:3px;box-shadow:0 4px 12px rgba(0,0,0,.35),0 1px 3px rgba(0,0,0,.25)}
+main img{border:5px solid #fff;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+footer .fbig{font-size:1.7rem;font-weight:900;letter-spacing:.2em;margin-bottom:4px}footer .wm{font-size:.72rem;font-weight:600;color:var(--sub);margin-bottom:4px}
+</style>
+</head>
+<body>
+<header><div class="bar"><img src="mark.png" alt="甯"><b>甯靜馨室</b><span class="sp"></span><a href="my.html">← 回到首頁</a><button class="theme" id="tm">☀ 淺色</button></div></header>
+<main>
+ <img src="img/maya/t08.jpg" alt="Maya 老師">
+ <h1>永久免費分享</h1>
+ <p class="line">一直都在，隨時來拿</p>
+ <div class="soon">這裡正在準備中，尚未開放</div><br>
+ <a class="home" href="my.html">回到首頁</a>
+</main>
+<footer><div class="fbig">甯靜馨室</div><div class="wm">＋−◎★→MayaMylika←★◎−＋</div>© 2026 甯靜馨室</footer>
+<script>(function(){var r=document.documentElement,b=document.getElementById('tm');function s(d){r.classList.toggle('dark',d);b.textContent=d?'☀ 淺色':'☾ 深色';try{localStorage.setItem('mf-theme',d?'dark':'light')}catch(e){}}var v=null;try{v=localStorage.getItem('mf-theme')}catch(e){}s(v!=='light');b.onclick=function(){s(!r.classList.contains('dark'))}})();</script>
+</body>
+</html>

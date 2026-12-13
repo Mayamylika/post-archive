@@ -1,49 +1,329 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" class="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>甯靜馨室・甯進行式</title>
+<title>甯靜馨室｜先看見，再理解</title>
+<meta name="description" content="甯靜馨室：學習如何學習，教是為了不教。教材 × 繪本 × 作文 × 筆記 × 理解 × 共學資源">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f8fd;--card:#fff;--ink:#23303f;--sub:#62707f;--line:#d3e1f0;--main:#2563a8;--soft:#e1edf9}
+:root{
+ --bg:#f7f6fc;--bg2:#eef1fb;--ink:#1f2550;--sub:#5d648c;--line:#e2e1f0;--gold:#b88a1c;--glass:rgba(255,255,255,.75);
+ --pink:#fde2ea;--pinkD:#d6457a;--peach:#ffe4d4;--peachD:#dc6a35;--mint:#d8f5e5;--mintD:#24935f;--sky:#dbe9fe;--skyD:#3a78dc;--lav:#ebe3ff;--lavD:#7656dc;
+ --off:rgba(120,125,170,.10);--offInk:#9a9db3;--offLine:rgba(120,125,170,.35);--shadow:0 8px 26px rgba(40,40,110,.10)}
+html.dark{--bg:#16204a;--bg2:#101838;--ink:#f5f3ff;--sub:#c3c9ee;--line:#33407a;--gold:#ffd77a;--glass:rgba(22,32,74,.72);
+ --off:rgba(255,255,255,.05);--offInk:#8d96c8;--offLine:rgba(160,170,230,.35);--shadow:0 10px 30px rgba(0,0,0,.35)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.7;font-size:18px}
-main{max-width:640px;margin:0 auto;padding:28px 16px 60px}
-h1{font-size:1.6rem;margin:0 0 4px}
-.lead{color:var(--main);font-size:1.15rem;font-weight:700;margin:0 0 14px}
-h2{font-size:1.05rem;color:var(--sub);margin:6px 0 4px;font-weight:600}
-a.card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--main);border-radius:16px;padding:16px 18px;margin:14px 0}
-a.card:active{background:var(--soft)}
-a.card b{display:block;font-size:1.15rem;color:var(--main)}
-a.card span{color:var(--sub);font-size:.95rem}
-.foot{margin-top:28px;color:var(--sub);font-size:.9rem}
+html{background:var(--bg2)}
+body{margin:0;color:var(--ink);font-family:"Noto Serif TC","Songti TC","STSong","PMingLiU",serif;line-height:1.75;font-size:18px;
+ background:radial-gradient(1200px 600px at 80% -10%,rgba(255,215,122,.14),transparent 60%),radial-gradient(900px 500px at -10% 30%,rgba(118,86,220,.16),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2));min-height:100vh}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header.top{position:sticky;top:0;z-index:5;background:var(--glass);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:10px;height:62px}
+.bar img{width:34px;height:34px;border-radius:9px}
+.bar .nm{font-weight:900;font-size:1.55rem;letter-spacing:.16em}
+.bar .tag{font-size:10px;font-weight:600;color:var(--sub);letter-spacing:.06em;align-self:flex-end;margin-bottom:16px}
+.bar .sp{flex:1}
+.bar nav a{font-size:.95rem;color:var(--sub);text-decoration:none;margin-left:16px}
+.bar nav a:hover{color:var(--gold)}
+.theme{margin-left:12px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:5px 12px;font-size:.85rem;cursor:pointer}
+/* 主視覺：她的橫幅圖 */
+.hero{padding-top:22px;padding-bottom:8px}
+.oldbanner{display:block;width:100%;height:auto;border-radius:26px;box-shadow:0 20px 60px rgba(0,0,0,.35);border:1px solid rgba(255,215,122,.25)}
+.lead{text-align:center;padding:26px 0 4px}
+.lead h1{font-size:clamp(1.6rem,4.2vw,2.5rem);line-height:1.35;margin:0 0 8px;letter-spacing:.06em}
+.lead p{margin:0;color:var(--gold);letter-spacing:.3em;font-weight:700}
+.lead .btns{margin-top:20px}
+.lead .btns a{display:inline-block;text-decoration:none;font-weight:700;padding:12px 24px;border-radius:14px;margin:0 6px 10px;box-shadow:var(--shadow)}
+.b1{background:linear-gradient(135deg,#ffe28a,#ffc95c);color:#3d2f00}
+.b2{background:transparent;color:var(--ink);border:1px solid var(--line)}
+/* 區塊 */
+section{padding:40px 0 4px}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.sh .av{width:46px;height:46px;border-radius:50%;object-fit:cover;transform:scale(1);border:2px solid rgba(255,215,122,.55)}
+.sh{flex-wrap:wrap}
+.sh h2{white-space:nowrap;margin:0;font-size:1.45rem;letter-spacing:.04em}
+.sh span{color:var(--sub);font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{position:relative;display:block;text-decoration:none;border:1px solid transparent;border-radius:18px;padding:18px 18px 16px;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s,background .15s;min-height:132px;color:#1f2550}
+.card .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.4rem;margin-bottom:10px;background:rgba(255,255,255,.7)}
+.card b{display:block;font-size:1.08rem;line-height:1.45}
+.card i{display:block;font-style:normal;color:#4d5480;font-size:.92rem;margin-top:4px}
+.card .go{position:absolute;right:16px;top:18px;font-size:.8rem;font-weight:700;color:#4d5480}
+a.card:hover{transform:translateY(-3px)}
+.c-sky a.card:not(.off){background:var(--sky)} .c-sky a.card:not(.off):hover{background:var(--skyD)}
+.c-mint a.card:not(.off){background:var(--mint)} .c-mint a.card:not(.off):hover{background:var(--mintD)}
+.c-lav a.card:not(.off){background:var(--lav)} .c-lav a.card:not(.off):hover{background:var(--lavD)}
+.c-pink a.card:not(.off){background:var(--pink)} .c-pink a.card:not(.off):hover{background:var(--pinkD)}
+.c-peach a.card:not(.off){background:var(--peach)} .c-peach a.card:not(.off):hover{background:var(--peachD)}
+a.card:not(.off):hover,a.card:not(.off):hover i,a.card:not(.off):hover .go,a.card:not(.off):focus,a.card:not(.off):focus i,a.card:not(.off):focus .go{color:#fff}
+a.card:hover .ic{background:rgba(255,255,255,.22)}
+.card.off{background:var(--off);border:1px dashed var(--offLine);box-shadow:none;color:var(--offInk)}
+a.card.off:hover{background:var(--off);transform:translateY(-2px);border-color:var(--gold)}
+a.card.off:hover b{color:var(--ink)}
+.card.off i,.card.off .go{color:var(--offInk)}
+.card.off .ic{filter:grayscale(1);opacity:.45;background:transparent}
+.card.off .go{border:1px dashed var(--offInk);border-radius:99px;padding:0 8px}
+/* 我們怎麼教 */
+.how{display:grid;grid-template-columns:1fr;gap:12px}
+.how img{width:100%;height:auto;border-radius:22px;box-shadow:var(--shadow);border:1px solid rgba(255,215,122,.2)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.steps span{font-weight:700;font-size:.95rem;padding:4px 14px;border-radius:99px;border:1px solid rgba(255,215,122,.45);color:var(--gold)}
+/* 最新 */
+.news{display:grid;gap:12px}
+.news a,.news div{display:flex;gap:16px;align-items:center;text-decoration:none;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.news a:hover{border-color:var(--gold)}
+.news .dt{font-weight:800;color:var(--gold);min-width:56px}
+.news b{display:block}
+.news i{font-style:normal;color:var(--sub);font-size:.92rem}
+.news .soon{margin-left:auto;font-size:.8rem;color:var(--offInk);border:1px dashed var(--offInk);border-radius:99px;padding:0 8px;white-space:nowrap}
+footer{margin-top:52px;padding:30px 0 40px;border-top:1px solid var(--line);text-align:center;color:var(--sub);font-size:.92rem}
+footer .fbig{font-size:1.9rem;font-weight:900;letter-spacing:.2em;color:var(--gold);margin-bottom:4px}
+footer .wm{letter-spacing:.1em;font-weight:600;font-size:.72rem;color:var(--sub);margin-bottom:6px}
+footer a{color:var(--gold)}
+
+/* v0.3 無字圖＋真字 */
+.serif{font-family:"Noto Serif TC","Songti TC","STSong","PMingLiU","MingLiU",serif}
+.fig{position:relative;container-type:inline-size;border-radius:26px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35);border:1px solid rgba(255,215,122,.25)}
+.fig>img{display:block;width:100%;height:auto}
+.ov{position:absolute;transform:translate(-50%,-50%);text-align:center;color:#fff8e6;white-space:nowrap}
+.h-title{left:50%;top:19%;font-size:clamp(34px,7.2cqw,92px);font-weight:900;letter-spacing:.18em;text-shadow:0 2px 18px rgba(10,20,60,.85),0 0 40px rgba(255,215,122,.35)}
+.h-sub{left:50%;top:35%;font-size:clamp(17px,2.9cqw,36px);font-weight:700;letter-spacing:.3em;color:#ffe7a8;text-shadow:0 2px 12px rgba(10,20,60,.9)}
+.h-ji{left:50%;top:67%;font-size:clamp(20px,3.6cqw,46px);font-weight:900;color:#f4b73a;text-shadow:0 0 14px rgba(255,240,200,.95),0 0 30px rgba(255,200,90,.7)}
+.h-tags{left:50%;top:91%;font-size:clamp(13px,1.8cqw,22px);font-weight:700;letter-spacing:.12em;background:rgba(14,22,60,.55);padding:.25em 1.1em;border-radius:99px;border:1px solid rgba(255,215,122,.35)}
+.bub{width:9.6cqw;height:9.6cqw;display:grid;place-items:center;font-size:2.15cqw;font-weight:900;color:#1d2a66;text-shadow:0 0 8px #fff,0 0 14px #fff;letter-spacing:.05em}
+.bub small{display:block;font-size:1.05cqw;font-weight:700;color:#2b3a7a;letter-spacing:0;margin-top:-.3em}
+.how-say{left:50%;top:91%;font-size:clamp(13px,1.9cqw,24px);font-weight:700;color:#fff8e6;letter-spacing:.18em;text-shadow:0 2px 10px rgba(10,20,60,.9)}
+.how-list{display:none}
+br.mb{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 4px}
+.chips span{font-weight:700;font-size:.95rem;padding:5px 16px;border-radius:8px 18px 18px 8px;background:linear-gradient(180deg,#e7c48a,#c99a55);color:#3d2a08;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.secfig{margin-bottom:16px}
+.secfig .fig>img{max-height:340px;object-fit:cover;object-position:center 60%}
+
+/* v0.4 Maya 老師角色 */
+.card .pic{width:62px;height:62px;border-radius:18px;object-fit:cover;display:block;margin-bottom:10px;background:#fff;border:2px solid rgba(255,255,255,.9);box-shadow:0 3px 10px rgba(30,30,90,.15)}
+.card.off .pic{opacity:.75;filter:saturate(.6)}
+.welcome{display:flex;align-items:center;gap:14px;justify-content:center;margin:18px auto 0;max-width:640px;background:var(--glass);border:1px solid rgba(255,215,122,.35);border-radius:20px;padding:10px 18px;text-align:left}
+.welcome img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid #ffe7a8;background:#fff;flex:none}
+.welcome b{display:block;font-size:1.15rem}
+.welcome span{color:var(--sub);font-size:.95rem}
+
+/* v0.7 白邊＋陰影（貼紙感，深色底也看得清） */
+.bar img{width:38px;height:38px;border-radius:11px;background:#fff;padding:3px;box-shadow:0 4px 12px rgba(0,0,0,.35),0 1px 3px rgba(0,0,0,.25)}
+.sh .av{width:48px;height:48px;border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.card .pic{border:3px solid #fff;box-shadow:0 5px 14px rgba(20,20,70,.35)}
+.welcome img{border:3px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+
+/* v0.8 首頁每格都正常、深藍字、最新分享印章 */
+.card b{color:#16204a}
+.card i,.card .go{color:#2b3570}
+.card .stamp{position:absolute;right:12px;bottom:12px;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;text-align:center;font-size:.95rem;font-weight:900;line-height:1.2;color:#d6457a;border:3px double #d6457a;background:rgba(255,255,255,.88);transform:rotate(-14deg);box-shadow:0 3px 10px rgba(214,69,122,.25);padding:6px;letter-spacing:.05em}
+a.card.has-badge{padding-right:90px}
+a.card:hover b,a.card:hover i,a.card:hover .go,a.card:focus b,a.card:focus i,a.card:focus .go{color:#fff}
+a.card:hover .stamp,a.card:focus .stamp{color:#d6457a}
+
+/* v0.8 金色「最新分享」入口（她在貼文只說「請到首頁找『最新分享』」） */
+.feat{display:flex;align-items:center;gap:18px;text-decoration:none;background:linear-gradient(135deg,#fff1b8,#ffd36b 55%,#f6b93b);color:#16204a;border-radius:24px;padding:18px 26px;box-shadow:0 12px 34px rgba(246,185,59,.35),0 0 0 3px rgba(255,241,184,.6) inset;transition:transform .15s}
+.feat:hover{transform:translateY(-3px)}
+.feat img{width:84px;height:84px;border-radius:22px;object-fit:cover;background:#fff;border:3px solid #fff;box-shadow:0 5px 14px rgba(20,20,70,.3);flex:none}
+.feat b{display:block;font-size:clamp(1.5rem,3.4vw,2.1rem);letter-spacing:.12em;font-weight:900;color:#16204a}
+.feat i{display:block;font-style:normal;color:#2b3570;font-size:1rem;margin-top:2px}
+.feat em{margin-left:auto;font-style:normal;font-weight:800;background:#16204a;color:#ffe28a;border-radius:99px;padding:8px 18px;white-space:nowrap}
+
+/* v0.8 我們怎麼教：字疊在圖裡（她要），手機橫向滑動 */
+.bub{width:10.4cqw;height:10.4cqw;align-content:center;font-size:2cqw;line-height:1.2}
+.bub small{font-size:.92cqw;line-height:1.35;margin-top:.35em;white-space:nowrap;color:#24305e;text-shadow:0 0 6px #fff,0 0 10px #fff}
+.how-t{left:50%;top:23%;font-size:5cqw;font-weight:900;letter-spacing:.2em;color:#fff8e6;text-shadow:0 2px 16px rgba(10,20,60,.85),0 0 30px rgba(255,215,122,.35)}
+.how-s{left:50%;top:35%;font-size:2.1cqw;font-weight:700;letter-spacing:.25em;color:#ffe7a8;text-shadow:0 2px 10px rgba(10,20,60,.9)}
+.how-say{font-size:1.9cqw}
+.bub{text-decoration:none;border-radius:50%;transition:transform .15s,box-shadow .15s}
+.bub:hover,.bub:focus{transform:translate(-50%,-50%) scale(1.08);box-shadow:0 0 0 .3cqw rgba(255,231,168,.9),0 0 2cqw rgba(255,231,168,.6)}
+.swipe{display:none;text-align:center;color:var(--sub);font-size:.9rem;margin-top:8px}
+@media(max-width:560px){.feat{padding:14px 16px;gap:12px}.feat img{width:64px;height:64px}.feat em{display:none}}
+@media (max-width:720px){
+ .hero .fig{aspect-ratio:1/1}
+ .hero .fig>img{height:100%;object-fit:cover}
+ .h-title{top:17%;font-size:clamp(34px,11cqw,60px)}
+ .h-sub{top:31%;font-size:clamp(16px,4.6cqw,24px)}
+ .h-ji{top:63%;font-size:clamp(20px,7cqw,36px)}
+ br.mb{display:inline}.h-tags .dsk{display:none}
+ .h-tags{top:89%;font-size:clamp(13px,3.8cqw,16px);white-space:normal;width:88%;line-height:1.5}
+ .hscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:16px}
+ .hscroll .fig{width:980px;max-width:none}
+ .swipe{display:block}
+ .fig{border-radius:16px}
+}
+@media (max-width:720px){
+ body{font-size:19px}
+ .bar nav{display:none}
+ .banner{border-radius:16px}
+ .grid{grid-template-columns:1fr}
+ .card{min-height:0}
+}
+
+/* v0.8g 金字塔：上短下長、每行一行、置中 */
+.grid{grid-template-columns:repeat(auto-fit,minmax(230px,262px));justify-content:center}
+.card{text-align:center}
+.card .pic,.card .ic{margin-left:auto;margin-right:auto}
+.feat{justify-content:center;text-align:center}
+.welcome{text-align:center}
+.lead p{margin-top:18px}
+.h-title{top:14%;font-size:5.4cqw;letter-spacing:.2em}
+.h-sub{top:26.5%;font-size:3.1cqw;letter-spacing:.42em}
+.h-slg{left:50%;top:37.5%;font-size:2.75cqw;font-weight:800;letter-spacing:.14em;color:#fff8e6;text-shadow:0 2px 12px rgba(10,20,60,.95),0 0 22px rgba(10,20,60,.6)}
+.h-tags{top:91%;font-size:2.05cqw;letter-spacing:.14em}
+.sh{flex-direction:column;justify-content:center;text-align:center;gap:4px}
+.sh h2{font-size:1.6rem}
+.sh span{font-size:1rem}
+@media (max-width:720px){
+ .h-title{top:13%;font-size:7.6cqw;letter-spacing:.18em}
+ .h-sub{top:23%;font-size:4.9cqw;letter-spacing:.3em}
+ .h-slg{top:32%;font-size:4cqw;letter-spacing:.06em}
+ .h-ji{top:62%}
+ .grid{grid-template-columns:1fr}
+ .h-tags{top:86%;font-size:5.8cqw;letter-spacing:.06em;width:auto;white-space:nowrap;padding:.3em 1em;line-height:1.45}
+}
+
+/* v0.8h 排版 */
+.h-title{top:12%}.h-sub{top:23.5%;font-size:2.8cqw}.h-slg{top:32.5%;font-size:2.25cqw;letter-spacing:.24em;font-weight:400}
+/* v0.8h：字有層次、細緻、斷行、單一字型 */
+body,button,input{font-family:"Noto Serif TC","Songti TC","STSong","PMingLiU",serif}
+.fig .ov{font-family:"Noto Serif TC","Songti TC",serif}
+.h-title{font-weight:900}
+.h-sub{font-weight:600;color:#ffe7a8}
+.h-slg{font-weight:500;color:#fff8e6}
+.h-tags{font-size:1.45cqw;font-weight:500;letter-spacing:.32em;color:#fff6dc;background:rgba(14,22,60,.62);border-color:rgba(255,215,122,.22);padding:.45em 1.6em}
+.welcome{flex-direction:column;gap:8px;max-width:none;background:none;border:none;padding:6px 0 0}
+.welcome img{width:84px;height:84px}
+.welcome div{display:flex;flex-direction:column;align-items:center;line-height:1.5}
+.welcome span{font-size:.95rem;color:var(--sub);letter-spacing:.3em;font-weight:500}
+.welcome b{font-size:1.35rem;letter-spacing:.22em;font-weight:700}
+.lead p{font-size:1rem;letter-spacing:.42em;font-weight:500;margin-top:14px}
+.card b{font-weight:700;font-size:1.12rem;line-height:1.5;letter-spacing:.04em}
+.card i{font-size:.92rem;line-height:1.7;margin-top:6px;font-weight:500}
+.card{padding:22px 20px 20px}
+.sh h2{font-weight:700;letter-spacing:.18em}
+.sh span{letter-spacing:.2em;font-weight:500}
+.feat b{font-weight:900}
+.feat i{font-weight:500;letter-spacing:.1em}
+@media (max-width:720px){
+ .h-title{font-size:8.4cqw}
+ .h-sub{font-size:4.9cqw;letter-spacing:.32em}
+ .h-slg{font-size:3.85cqw;letter-spacing:.08em}
+ .h-tags{font-size:3.5cqw;letter-spacing:.22em;line-height:1.75;padding:.4em 1.3em}
+ .welcome b{font-size:1.25rem}
+ .lead p{font-size:.92rem;letter-spacing:.3em}
+}
+
+/* v0.8i 品牌列不斷字＋貼文輕鬆找 */
+.bar{flex-wrap:wrap;height:auto;min-height:62px;padding-top:8px;padding-bottom:8px;row-gap:4px}
+.bar .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;white-space:nowrap;flex:none}
+.bar .bn{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
+.bar .bn .tag{align-self:flex-start;margin:3px 0 0 .1em;white-space:nowrap}
+.bar .nm{white-space:nowrap}
+.bar nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px}
+.bar nav a{white-space:nowrap;margin-left:0}
+.theme{white-space:nowrap;flex:none}
+@media (max-width:1180px){
+ .bar nav{order:3;flex-basis:100%;padding:6px 0 2px;border-top:1px solid var(--line)}
+}
+@media (max-width:720px){.bar nav{display:none}}
+.pf{margin:18px auto 0;max-width:980px;background:#fff;border:2px solid #9cc2ff;border-radius:24px;padding:20px 22px;text-align:center;box-shadow:0 10px 28px rgba(58,120,220,.18)}
+.pf-h{display:block;text-decoration:none;color:#16204a}
+.pf-h b{display:block;font-size:clamp(1.4rem,3vw,1.9rem);font-weight:900;letter-spacing:.12em;color:#16204a}
+.pf-h i{display:block;font-style:normal;color:#3a4a85;font-size:.98rem;margin-top:4px;letter-spacing:.08em;font-weight:500}
+.pf-f{display:flex;gap:8px;max-width:520px;margin:14px auto 10px}
+.pf-f input{flex:1;min-width:0;font:inherit;font-size:1rem;padding:10px 14px;border:1.5px solid #9cc2ff;border-radius:99px;background:#f5f9ff;color:#16204a}
+.pf-f button{font:inherit;font-weight:700;white-space:nowrap;border:0;border-radius:99px;padding:10px 18px;background:#3a78dc;color:#fff;cursor:pointer}
+.pf-t{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.pf-t a{white-space:nowrap;text-decoration:none;font-size:.92rem;padding:6px 14px;border-radius:99px;background:#dbe9fe;color:#1d4f9e;font-weight:600}
+.pf-t a:hover{background:#3a78dc;color:#fff}
+.pf-all{display:inline-block;margin-top:12px;color:#3a78dc;font-weight:700;text-decoration:none;white-space:nowrap}
+.br-mb{display:none}
+.pf-t{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:560px;margin:16px auto 0}
+.pf-t a{text-align:center;padding:9px 4px}
+@media(max-width:560px){.pf-t{gap:8px}.pf-t a{font-size:.88rem;padding:9px 2px}}
+.pf-t .brk{display:none}
+@media(max-width:560px){.pf-t .brk{display:block;flex-basis:100%;height:0}.pf-t a{font-size:.85rem;padding:6px 12px}}
+.pf{background:linear-gradient(135deg,#ffffff,#e9f2ff)}
+@media(max-width:560px){.pf{padding:18px 12px}.pf-t{gap:6px}.pf-t a{font-size:.8rem;padding:5px 9px}}
 </style>
 </head>
 <body>
-<main>
-<h1>甯靜馨室</h1>
-<p class="lead">甯進行式</p>
-<h2>分享的連結</h2>
+<header class="top"><div class="wrap bar">
+ <a class="brand" href="#"><img src="mark.png" alt="甯"><span class="bn"><span class="nm">甯靜馨室</span><span class="tag">MayaMylika</span></span></a>
+ <span class="sp"></span>
+ <nav><a href="#songs">歌與故事</a><a href="#read">看看讀讀</a><a href="#kids">給孩子的</a><a href="#adult">給大人的</a><a href="#how">我們怎麼教</a><a href="#latest">最新分享</a><a href="#posts">社群貼文</a></nav>
+ <button class="theme" id="tm">☀ 淺色</button>
+</div></header>
 
-<a class="card" href="https://mayamylika.github.io/post-archive/">
-<b>甯靜馨室貼文存檔</b>
-<span>公開版貼文，一篇一篇找得到</span>
-</a>
+<div class="wrap hero">
+ <div class="fig serif">
+  <img src="img/hero.jpg" alt="夜空下的書架與湖面，中間一滴發光的水滴">
+  <div class="ov h-title">甯靜馨室</div>
+  <div class="ov h-sub">先看見，再理解</div>
+  <div class="ov h-slg">學習如何學習，教是為了不教</div>
+  <div class="ov h-ji">還</div>
+  <div class="ov h-tags">教材 × 繪本 × 作文<span class="dsk"> × </span><br class="mb">筆記 × 理解 × 共學資源</div>
+ </div>
+ <div class="lead">
+  <div class="welcome"><img src="img/maya/e01.jpg" alt="Maya 老師"><div><span>歡迎你</span><b>來到甯靜馨室</b></div></div>
+  <p>心有所安，心有所願，願有所行</p>
+ </div>
+</div>
 
-<a class="card" href="https://mayamylika.github.io/post-archive/latest.html">
-<b>最新分享連結</b>
-<span>我最近想分享的東西，都放在這裡</span>
-</a>
+<main class="wrap" id="main"></main>
 
-<a class="card" href="https://mayamylika.github.io/post-archive/github-guide.html">
-<b>自己把網頁放上網（GitHub 教學）</b>
-<span>圖文步驟，紅圈告訴你按哪裡</span>
-</a>
-<a class="card" href="https://mayamylika.github.io/post-archive/songs.html"><b>說不出來的話，我用唱的告訴你</b><span>我的歌，和這個網站的故事</span></a>
-<a class="card" href="https://youtube.com/playlist?list=PLbsIQej4pmf4&si=lBkd3pGSRtmb1oV7"><b>用 AI 教學（Claude）</b><span>YouTube 播放清單，教學影片，點進去看</span></a>
+<footer><div class="wrap">
+ <div class="fbig serif">甯靜馨室</div>
+ <div class="wm">＋−◎★→MayaMylika←★◎−＋</div>
+ <div>© 2026 甯靜馨室｜<a href="https://www.facebook.com/share/1FUVBXG5tK/">加入社群（臉書）</a></div>
+</div></footer>
 
-
-
-</main>
+<!-- 入口與開關都在 sections.json；開放一格＝同名檔覆蓋佔位頁，這一頁不用動。下面是備用的同一份清單（本機直接打開時用）。 -->
+<script id="fallback" type="application/json">{"ver": "v0.8i", "updated": "2026-12-13", "groups": [{"name": "歌與故事", "sub": "用唱的說", "color": "pink", "items": [{"name": "說不出來的話，我用唱的告訴你", "line": "小亞斯老師說不出的話，只能用唱的告訴你", "icon": "🎵", "href": "https://mayamylika.github.io/post-archive/songs.html", "pic": "img/maya/q08.jpg"}, {"name": "歌曲活動包", "line": "一首歌，一串遊戲", "icon": "🎶", "href": "song-play.html", "pic": "img/maya/q02.jpg"}], "id": "songs"}, {"name": "看看讀讀", "sub": "貼文、影片", "color": "sky", "items": [{"name": "貼文存檔", "line": "公開版貼文，一篇一篇找得到", "icon": "📚", "href": "https://mayamylika.github.io/post-archive/", "pic": "img/maya/e09.jpg"}, {"name": "甯馨老師的概念影片", "line": "一個概念一支影片，看得懂", "icon": "🎬", "href": "videos.html", "pic": "img/maya/s10.jpg"}], "id": "read", "av": "img/girl-drop.jpg"}, {"name": "給孩子的", "sub": "永久免費分享、限時分享、專注力、主題練習", "color": "mint", "items": [{"name": "永久免費分享", "line": "一直都在，隨時來拿", "icon": "🎁", "href": "materials.html", "pic": "img/maya/s11.jpg"}, {"name": "限時分享", "line": "放一陣子就收起來", "icon": "⏳", "href": "limited.html", "pic": "img/maya/t05.jpg"}, {"name": "專注力學習單", "line": "動動眼睛和腦袋的小練習", "icon": "🎯", "href": "focus.html", "pic": "img/maya/s04.jpg"}, {"name": "主題魔方", "line": "一個主題，換很多角度想", "icon": "🧊", "href": "themes.html", "pic": "img/maya/e04.jpg"}, {"name": "教學點站", "line": "一個教學點，一組看得懂的分享", "icon": "🪜", "href": "points.html", "pic": "img/maya/s01.jpg"}], "banner": "img/helpers.jpg", "signs": ["看見", "提問", "理解", "應用", "成長"], "id": "kids", "av": "img/girl-sprout.jpg"}, {"name": "給大人的", "sub": "老師、家長、AI 小幫手", "color": "lav", "items": [{"name": "老師區", "line": "班級經營、親師溝通、備課", "icon": "🧑‍🏫", "href": "teacher.html", "pic": "img/maya/s12.jpg"}, {"name": "家長區", "line": "在家怎麼陪、怎麼說", "icon": "🏠", "href": "parent.html", "pic": "img/maya/s06.jpg"}, {"name": "用 AI 教學", "line": "用 AI 幫忙教學的影片", "icon": "🤖", "href": "https://youtube.com/playlist?list=PLbsIQej4pmf4&si=lBkd3pGSRtmb1oV7", "pic": "img/maya/s03.jpg"}, {"name": "自己把網頁放上網", "line": "一步一步的圖文教學", "icon": "🌐", "href": "https://mayamylika.github.io/post-archive/github-guide.html", "pic": "img/maya/s05.jpg"}], "id": "adult"}, {"name": "一起來", "sub": "社群與商店街", "color": "peach", "items": [{"name": "加入社群", "line": "臉書粉絲專頁", "icon": "💬", "href": "https://www.facebook.com/share/1FUVBXG5tK/", "pic": "img/maya/s08.jpg"}, {"name": "商店街", "line": "如果還想要更多，請我喝杯下午茶", "icon": "☕", "href": "shop.html", "pic": "img/maya/e08.jpg"}], "id": "join"}], "how": ["看見", "提問", "探索", "建模", "理解", "應用", "修正"], "how_say": "看見學習如何發生，設計理解如何延伸", "_說明": "首頁每格都一樣正常可點；準備中只寫在點進去的佔位頁。三種分享各有固定子頁：最新分享＝featured 金色入口→latest.html；限時分享→limited.html（她手動下架，不寫截止日）；永久免費分享→materials.html（一直都在）。換內容只改子頁或它的清單檔，首頁不動。同一頁每張 Maya 老師圖不重複。 首頁文字原則（她定）：模模糊糊、通用，不寫具體產品名、主題、日期、數量、價格；具體內容只出現在子頁。首頁沒有「最新三筆」區。", "featured": {"name": "最新分享", "line": "最近剛放上來的好東西", "href": "https://mayamylika.github.io/post-archive/latest.html", "pic": "img/maya/e10.jpg"}, "how_note": ["從觀察開始，看見真實的樣子", "好奇驅動思考，讓問題帶我們前進", "蒐集證據，在探索中發現更多可能", "整理想法，建立理解的結構", "連結經驗與概念，讓理解真正發生", "將理解運用在生活中，解決真實的問題", "反思與調整，讓理解持續成長"]}</script>
+<script>
+(function(){
+ var root=document.documentElement,tm=document.getElementById('tm');
+ function setT(d){root.classList.toggle('dark',d);tm.textContent=d?'☀ 淺色':'☾ 深色';try{localStorage.setItem('mf-theme',d?'dark':'light')}catch(e){}}
+ var saved=null;try{saved=localStorage.getItem('mf-theme')}catch(e){}
+ setT(saved!=='light');tm.onclick=function(){setT(!root.classList.contains('dark'))};
+ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ var AV={0:'img/girl-drop.jpg',1:'img/girl-sprout.jpg'};
+ function draw(d){
+  var h='';
+  if(d.featured){var f=d.featured;h+='<section id="latest"><a class="feat" href="'+esc(f.href)+'">'+(f.pic?'<img src="'+esc(f.pic)+'" alt="">':'')+'<span><b class="serif">'+esc(f.name)+'</b><i>'+esc(f.line)+'</i></span><em>進入 →</em></a></section>';h+='<section id="posts" class="pf"><a class="pf-h" href="https://mayamylika.github.io/post-archive/index.html"><b class="serif">貼文輕鬆找</b><i>點一下，<br class="mb">就看到那一類的貼文</i></a><div class="pf-t">'+[['國語'],['數學'],['自然'],['社會'],['閱讀理解'],['識字'],['寫作'],['自主學習'],['親子陪伴'],['特殊教育'],['老師','給老師'],['家長','給家長']].map(function(x){return '<a href="https://mayamylika.github.io/post-archive/index.html?tag='+encodeURIComponent(x[0])+'">'+(x[1]||x[0])+'</a>'}).join('')+'</div><a class="pf-all" href="https://mayamylika.github.io/post-archive/index.html">看全部貼文 →</a></section>';}
+  d.groups.forEach(function(g,gi){
+   if(g.id==='adult') h+=how(d);
+   h+='<section id="'+esc(g.id||('g'+gi))+'" class="c-'+esc(g.color)+'"><div class="sh">'+(g.av?'<img class="av" src="'+esc(g.av)+'" alt="">':'')+'<h2>'+esc(g.name)+'</h2><span>'+esc(g.sub)+'</span></div>';
+   if(g.banner){h+='<div class="secfig"><div class="fig"><img src="'+esc(g.banner)+'" alt=""></div>'+(g.signs?'<div class="chips serif">'+g.signs.map(function(s){return '<span>'+esc(s)+'</span>'}).join('')+'</div>':'')+'</div>';}
+   h+='<div class="grid">';
+   g.items.forEach(function(it){
+    var pic=it.pic||'';
+    var br=function(s){return esc(s).replace(/，/g,'，<br>')};var inner=(pic?'<img class="pic" src="'+esc(pic)+'" alt="">':'<div class="ic">'+esc(it.icon)+'</div>')+'<b>'+br(it.name)+'</b><i>'+br(it.line)+'</i>';
+    h+='<a class="card'+(it.badge?' has-badge':'')+'" href="'+esc(it.href)+'">'+inner+'<span class="go">進入 →</span>'+(it.badge?'<span class="stamp serif">'+(function(b){b=String(b);var m=Math.ceil(b.length/2);return b.length>3?esc(b.slice(0,m))+'<br>'+esc(b.slice(m)):esc(b)})(it.badge)+'</span>':'')+'</a>';
+   });
+   h+='</div></section>';
+  });
+  document.getElementById('main').innerHTML=h;
+ }
+ function how(d){
+  var P=[[19.5,24.5],[26.2,45],[24,70.5],[70.7,24.5],[76.8,45.5],[74.5,71],[83,82.7]];
+  var st=d.how||[],ex=d.how_note||[];
+  var ov=st.map(function(s,i){var p=P[i]||[50,50];var A=['see','ask','explore','model','understand','apply','revise'];return '<a class="ov bub" href="how.html#'+A[i]+'" style="left:'+p[0]+'%;top:'+p[1]+'%">'+esc(s)+(ex[i]?'<small>'+esc(ex[i]).replace('，','，<br>')+'</small>':'')+'</a>'}).join('');
+  var li=st.map(function(s,i){return '<div><b>'+(i+1)+'</b>'+esc(s)+(ex[i]?'<br><small>'+esc(ex[i])+'</small>':'')+'</div>'}).join('');
+  return '<section id="how"><div class="sh"><h2>我們怎麼教</h2><span>先看見，再理解</span></div><div class="hscroll"><div class="fig serif"><img src="img/how7.jpg" alt="七個泡泡：看見、提問、探索、建模、理解、應用、修正">'+ov+'<div class="ov how-t">甯靜馨室</div><div class="ov how-s">先看見，再理解</div><div class="ov how-say">'+esc(d.how_say||'')+'</div></div></div><div class="swipe">← 左右滑動看完整的圖，點泡泡看說明 →</div></section>';
+ }
+ var fb=JSON.parse(document.getElementById('fallback').textContent);
+ draw(fb);
+ if(location.protocol.indexOf('http')===0){
+  fetch('sections.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.groups)draw(d)}).catch(function(){});
+ }
+})();
+</script>
 </body>
 </html>
