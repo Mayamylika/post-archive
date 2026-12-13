@@ -184,8 +184,8 @@
  ],
  "top_join": {
   "name": "加入社群",
-  "line": "臉書粉絲專頁",
-  "href": "https://www.facebook.com/share/1FUVBXG5tK/",
+  "line": "臉書和其他社群，從這裡進去",
+  "href": "join.html",
   "pic": "img/maya/s08.jpg"
  }
 }
