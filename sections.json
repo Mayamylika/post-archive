@@ -1,5 +1,5 @@
 {
- "ver": "v0.8o",
+ "ver": "v0.8p",
  "updated": "2026-12-13",
  "groups": [
   {
@@ -91,6 +91,13 @@
      "icon": "🪜",
      "href": "points.html",
      "pic": "img/maya/s01.jpg"
+    },
+    {
+     "name": "小亞斯老師的經驗分享",
+     "line": "教學經驗，和特殊孩子的問題",
+     "icon": "💡",
+     "href": "exp.html",
+     "pic": "img/maya/s09.jpg"
     }
    ],
    "banner": "img/helpers.jpg",
