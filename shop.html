@@ -53,6 +53,14 @@ footer .fbig{background:linear-gradient(90deg,#ff9cc0,#ffb48a,#ffe066,#7fe0ad,#7
 a.card{display:block;text-align:left;text-decoration:none;color:inherit;background:var(--glass);border:1px solid var(--line);border-left:6px solid var(--ac);border-radius:18px;padding:16px 20px;margin:16px 0}a.card b{display:block;color:var(--ac);font-size:1.15rem}a.card span{color:var(--sub);font-size:.95rem}
 .note{color:var(--sub)}
 </style>
+<style>
+.box{text-align:center}.box p{margin:6px 0 10px}
+.ptag{display:flex;gap:6px;justify-content:center}.ptag span{font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:#dbe9fe;color:#1d4f9e}.ptag span:first-child{background:linear-gradient(90deg,#ff9cc0,#c2b0ff);color:#16204a}
+.price{font-size:1.5rem;font-weight:900;color:var(--ac)}.price small{display:block;font-size:.85rem;font-weight:500;color:var(--sub)}
+.gift{background:var(--acL);color:#16204a;border-radius:12px;padding:8px 12px;font-weight:600}
+.btn.small{font-size:.85rem;padding:6px 14px}
+.box.sub{border-left-color:#7fe0ad}
+</style>
 </head>
 <body>
 <header><div class="bar"><a class="brand" href="my.html"><img src="mark.png" alt="甯"><span class="bn"><b>甯靜馨室</b><small>MayaMylika</small></span></a><span class="sp"></span><a class="back" href="my.html">← 回到首頁</a><button class="theme" id="tm">☀ 淺色</button></div></header>
@@ -60,10 +68,28 @@ a.card{display:block;text-align:left;text-decoration:none;color:inherit;backgrou
  <img src="img/maya/t31.jpg" alt="Maya 老師">
  <h1>商店街</h1>
  <p class="line">如果還想要更多，請我喝杯下午茶</p>
- <div class="soon">這裡正在準備中，尚未開放</div><br>
+
+<!-- ===== 一個品項一個 box。表單連結到了：把 span.btn.off 換成 <a class="btn" href="表單網址" target="_blank">我要訂購</a> ===== -->
+ <div class="box">
+ <p class="ptag"><span>MAIya魔方</span><span>專注力</span></p>
+ <h2>節慶專注力｜冬至到元宵 全套</h2>
+ <p>一整套，有初階也有進階，全部 140 張<br>冬至、聖誕、跨年、過年、元宵</p>
+ <p class="price">單買 199 元<small>寄檔案給你，自己印</small></p>
+ <p class="gift">🎁 買的人每超過 100 位，就開始加送東西</p>
+ <span class="btn off">訂購表單準備中</span>
+ </div>
+
+ <div class="box sub">
+ <h2>這個月進訂閱社群</h2>
+ <p>整套都在裡面<br>手機上就能直接玩，也可以印</p>
+ <a class="btn" href="join.html">到社群入口</a><br>
+ <span class="btn off small">訂閱社群會員登記收贈品（表單準備中）</span>
+ </div>
+<!-- ===== 只改到這裡 ===== -->
+
  <a class="home" href="my.html">回到首頁</a>
 </main>
-<footer><div class="fbig">甯靜馨室</div><div class="wm">＋−◎★→MayaMylika←★◎−＋</div>© 2026 甯靜馨室</footer>
+<footer><div class="fbig">甯靜馨室</div><div class="wm">＋−◎★→MAIya魔方←★◎−＋</div>© 2026 甯靜馨室</footer>
 <script>(function(){var r=document.documentElement,b=document.getElementById('tm');function s(d){r.classList.toggle('dark',d);b.textContent=d?'☀ 淺色':'☾ 深色';try{localStorage.setItem('mf-theme',d?'dark':'light')}catch(e){}}var v=null;try{v=localStorage.getItem('mf-theme')}catch(e){}s(v!=='light');b.onclick=function(){s(!r.classList.contains('dark'))}})();</script>
 </body>
 </html>
