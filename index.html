@@ -361,6 +361,7 @@ app.addEventListener('submit',function(e){
   ui.form=null;ui.q='';render();save();
 });
 
+try{var sp=new URLSearchParams(location.search);if(sp.get('q'))ui.q=sp.get('q');if(sp.get('tag'))ui.tags=[sp.get('tag')];}catch(e){}
 render();
 var cu=window.claude&&window.claude.use;
 Promise.all([cu?cu('artifact'):null,cu?cu('user'):null]).then(function(r){
