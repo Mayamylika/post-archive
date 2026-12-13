@@ -30,7 +30,7 @@
     [
      {
       "name": "老師玩 AI",
-      "line": "用 AI 幫忙教學",
+      "line": "用 AI 開心唱歌",
       "icon": "🤖",
       "href": "ai.html",
       "pic": "img/maya/t32.jpg"
@@ -131,7 +131,7 @@
      "pic": "img/maya/s06.jpg"
     },
     {
-     "name": "電腦小知識",
+     "name": "電腦與 AI 小知識",
      "line": "電腦和 AI 的小常識",
      "icon": "💻",
      "href": "tech.html",
