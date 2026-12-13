@@ -136,6 +136,13 @@
      "icon": "💻",
      "href": "tech.html",
      "pic": "img/maya/s05.jpg"
+    },
+    {
+     "name": "算命",
+     "line": "接住心情，更瞭解自己",
+     "icon": "🔮",
+     "href": "fortune.html",
+     "pic": "img/maya/q04.jpg"
     }
    ],
    "id": "adult"
