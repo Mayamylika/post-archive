@@ -28,9 +28,34 @@ footer{text-align:center;color:var(--sub);font-size:.9rem;padding:30px 0 40px}fo
 main img{border:5px solid #fff;box-shadow:0 14px 40px rgba(0,0,0,.35)}
 footer .fbig{font-size:1.7rem;font-weight:900;letter-spacing:.2em;margin-bottom:4px}footer .wm{font-size:.72rem;font-weight:600;color:var(--sub);margin-bottom:4px}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* 共同樣板 v1：彩虹系（每頁一個主色，全家同一套） */
+:root{--ac:#3a78dc;--acL:#dbe9fe;--acB:#9cc2ff}
+html.dark{--ac:#9cc2ff}
+body{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif}
+header{z-index:5}header::after{content:"";display:block;height:4px;background:linear-gradient(90deg,#ff9cc0,#ffb48a,#ffe066,#7fe0ad,#7ad9e0,#9cc2ff,#c2b0ff,#e3a6f0)}
+.bar .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.bar .bn{display:flex;flex-direction:column;line-height:1.1}.bar .bn b{font-size:1.45rem;font-weight:900;letter-spacing:.16em}.bar .bn small{font-size:10px;font-weight:600;color:var(--sub);letter-spacing:.06em;margin-top:2px}
+.bar a.back{white-space:nowrap}
+h1{display:inline-block;padding-bottom:6px;background:linear-gradient(90deg,#ff9cc0,#ffb48a,#ffe066,#7fe0ad,#7ad9e0,#9cc2ff,#c2b0ff,#e3a6f0) no-repeat bottom/100% 4px}
+main>img{border-color:#fff;outline:4px solid var(--acB);outline-offset:3px}
+.soon{border:2px solid transparent;border-radius:99px;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#ff9cc0,#ffb48a,#ffe066,#7fe0ad,#7ad9e0,#9cc2ff,#c2b0ff,#e3a6f0) border-box;color:var(--ink)}
+.home{background:linear-gradient(90deg,#ff9cc0,#ffb48a,#ffe066,#7fe0ad,#7ad9e0,#9cc2ff,#c2b0ff,#e3a6f0);color:#16204a}
+footer::before{content:"";display:block;height:3px;max-width:240px;margin:0 auto 18px;border-radius:9px;background:linear-gradient(90deg,#ff9cc0,#ffb48a,#ffe066,#7fe0ad,#7ad9e0,#9cc2ff,#c2b0ff,#e3a6f0)}
+footer .fbig{background:linear-gradient(90deg,#ff9cc0,#ffb48a,#ffe066,#7fe0ad,#7ad9e0,#9cc2ff,#c2b0ff,#e3a6f0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.box{text-align:left;background:var(--glass);border:1px solid var(--line);border-left:6px solid var(--ac);border-radius:18px;padding:16px 20px;margin:16px 0}
+.box h2{margin:0 0 6px;font-size:1.2rem;color:var(--ac)}.box p{margin:0 0 8px}
+.sec{margin:30px 0 4px;font-size:1.1rem;color:var(--sub);font-weight:700}
+.btn{display:inline-block;text-decoration:none;border-radius:99px;padding:8px 18px;margin:4px 0 10px;background:var(--ac);color:#fff;font-weight:700}html.dark .btn{color:#16204a}
+.btn.off{background:var(--line);color:var(--sub)}
+.why{background:var(--acL);color:#16204a;border-radius:12px;padding:10px 14px}
+a.card{display:block;text-align:left;text-decoration:none;color:inherit;background:var(--glass);border:1px solid var(--line);border-left:6px solid var(--ac);border-radius:18px;padding:16px 20px;margin:16px 0}a.card b{display:block;color:var(--ac);font-size:1.15rem}a.card span{color:var(--sub);font-size:.95rem}
+.note{color:var(--sub)}
+</style>
 </head>
 <body>
-<header><div class="bar"><img src="mark.png" alt="甯"><b>甯靜馨室</b><span class="sp"></span><a href="my.html">← 回到首頁</a><button class="theme" id="tm">☀ 淺色</button></div></header>
+<header><div class="bar"><a class="brand" href="my.html"><img src="mark.png" alt="甯"><span class="bn"><b>甯靜馨室</b><small>MayaMylika</small></span></a><span class="sp"></span><a class="back" href="my.html">← 回到首頁</a><button class="theme" id="tm">☀ 淺色</button></div></header>
 <main>
  <img src="img/maya/t16.jpg" alt="Maya 老師">
  <h1>甯馨老師的概念影片</h1>
