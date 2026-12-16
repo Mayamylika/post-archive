@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>理想家 Synergy 影片連結搜尋</title>
+<style>
+:root{--bg:#f3f8fd;--card:#fff;--ink:#23303f;--sub:#62707f;--line:#d3e1f0;--main:#2563a8;--soft:#e1edf9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.6}
+header{padding:20px 16px 8px;max-width:820px;margin:0 auto}
+h1{font-size:1.4rem;margin:0 0 4px}
+.sub{color:var(--sub);font-size:.9rem;margin:0}
+.bar{position:sticky;top:0;background:var(--bg);padding:10px 16px;max-width:820px;margin:0 auto;z-index:5}
+#q{width:100%;font-size:1.05rem;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff}
+#q:focus{outline:none;border-color:var(--main)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:.88rem;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--main);color:#fff;border-color:var(--main)}
+#count{font-size:.85rem;color:var(--sub);margin-top:8px}
+main{max-width:820px;margin:0 auto;padding:0 16px 40px}
+h2{font-size:1.05rem;margin:22px 0 8px;color:var(--main);border-bottom:2px solid var(--soft);padding-bottom:4px}
+h3{font-size:.95rem;margin:14px 0 4px;color:var(--ink);padding-left:8px;border-left:4px solid var(--main)}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;display:flex;gap:12px;align-items:center}
+.no{min-width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--main);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem}
+.info{flex:1;min-width:0}
+.t{font-weight:600;word-break:break-word}
+.d{font-size:.82rem;color:var(--sub)}
+.btns{display:flex;gap:6px;flex-shrink:0}
+.btn{border:1px solid var(--main);color:var(--main);background:#fff;border-radius:8px;padding:6px 12px;font-size:.88rem;text-decoration:none;cursor:pointer}
+.btn.go{background:var(--main);color:#fff}
+.note{background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0}
+.empty{text-align:center;color:var(--sub);padding:40px 0}
+mark{background:#ffe9a8;padding:0 1px}
+@media(max-width:520px){.item{flex-wrap:wrap}.btns{width:100%;justify-content:flex-end}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🦅 理想家 Synergy 影片連結搜尋</h1>
+  <p class="sub">共 78 項。輸入關鍵字（例如：列名單、日本、黃潤泰）或點上面的分類。</p>
+</header>
+<div class="bar">
+  <input id="q" type="search" placeholder="搜尋標題、分類、編號…" autocomplete="off">
+  <div class="chips" id="chips"></div>
+  <div id="count"></div>
+</div>
+<main id="list"></main>
+
+<script>
+const FB="https://www.facebook.com/share/p/";
+const EG="https://eagles.uokdc.com/page/?site=eaglessystem&mn=204&popup=";
+const V=EG+"video_tema_view&cata=video_tema_view&idx=";
+// [編號, 分類, 標題, 時間, 連結]
+const D=[
+[1,"NSP Synergy 1972","NSP Synergy 介紹","02:32",FB+"18yEuFZPgQ/?"],
+[2,"NSP Synergy 1972","Synergy 優秀產品力-自然&科學結合的力量","01:39",FB+"1EG6ZSL5dR/?"],
+[3,"NSP Synergy 1972","NSP Synergy 產品製程","02:41",FB+"1FPyauErCS/?"],
+[4,"Eagles 系統","所謂 Eagles 系統","13:48",FB+"1Ev5FkXhGL/?"],
+[5,"Eagles 系統","Why Synergy","08:12",FB+"1Hd9srjtnx/?"],
+[6,"Eagles 系統","網路行銷願景與成功條件","19:21",EG+"nspview&cata=system&idx=298"],
+[7,"Eagles 系統","關於「管道」的寓言故事","03:32",EG+"nspview&cata=system&idx=312"],
+[8,"新人必需培訓／事業開展流程圖","1.培訓(1) 快速啟動培訓","22:31",V+"351","1. 培訓（1）快速啟動培訓"],
+[9,"新人必需培訓／事業開展流程圖","經營者態度","13:19",V+"526","1. 培訓（2）下決心，實戰培訓"],
+[10,"新人必需培訓／事業開展流程圖","從啟動事業開展流程圖開始","20:04",V+"358","1. 培訓（2）下決心，實戰培訓"],
+[11,"新人必需培訓／事業開展流程圖","夢想與目標","17:31",V+"353","1. 培訓（2）下決心，實戰培訓"],
+[12,"新人必需培訓／事業開展流程圖","列名單","13:22",V+"354","2. 列名單"],
+[13,"新人必需培訓／事業開展流程圖","聯絡邀約","13:11",V+"473","3. 聯絡邀約 / STP"],
+[14,"新人必需培訓／事業開展流程圖","STP","13:07",V+"357","3. 聯絡邀約 / STP"],
+[15,"新人必需培訓／事業開展流程圖","後續跟進","10:16",V+"359","4. 後續跟進"],
+[16,"事業培訓","發言方法","06:05",V+"360"],
+[17,"成功九步驟","夢想與目標","17:31",V+"307"],
+[18,"成功九步驟","下決心","17:06",V+"308"],
+[19,"成功九步驟","培訓","05:26",V+"309"],
+[20,"成功九步驟","列名單","13:22",V+"344"],
+[21,"成功九步驟","聯絡邀約","13:11",V+"345"],
+[22,"成功九步驟","STP","13:07",V+"346"],
+[23,"成功九步驟","後續跟進","10:16",V+"310"],
+[24,"成功九步驟","諮詢","03:48",V+"311"],
+[25,"成功九步驟","反覆","02:23",V+"312"],
+[26,"Eagles 系統培訓","成功九步驟","18:48",V+"313"],
+[27,"Eagles 系統培訓","Eagle'Core","12:06",V+"347"],
+[28,"Eagles 系統培訓","5-Tion","08:59",V+"348"],
+[29,"Eagles 系統培訓","3-Line","14:41",V+"349"],
+[30,"Eagles 系統培訓","4L","11:07",V+"350"],
+[31,"領導力特講","黃潤泰／成長的人生","14:47",V+"304"],
+[32,"領導力特講","黃潤泰／放棄的原因","37:35",V+"248"],
+[33,"領導力特講","黃潤泰／成功三要素","14:11",V+"250"],
+[34,"領導力特講","黃潤泰／Why Synergy","21:22",V+"251"],
+[35,"領導力特講","黃潤泰／成功的四個秘訣","55:34",V+"252"],
+[36,"領導力特講","黃漢泰／幸福的人生","16:38",V+"477"],
+[37,"領導力特講","小田貴／Synergy Eagles 的價值","25:19",V+"478"],
+[38,"領導力特講","大石結／Synergy Eagles 的願景","21:05",V+"479"],
+[39,"領導力特講","汪汪／Synergy Eagles 的願景","17:27",V+"303"],
+[40,"領導力特講","汪汪／Synergy Eagles 的願景 2","25:47",V+"457"],
+[41,"My Story","KOREA／張賢鍚","15:47",V+"317"],
+[42,"My Story","KOREA／孫慶熙","18:21",V+"318"],
+[43,"My Story","KOREA／朴惠琳","15:59",V+"319"],
+[44,"My Story","KOREA／全時洪","17:07",V+"320"],
+[45,"My Story","KOREA／林泰勛","18:43",V+"321"],
+[46,"My Story","KOREA／沈仁伊","15:45",V+"322"],
+[47,"My Story","KOREA／朴智恩","12:18",V+"323"],
+[48,"My Story","KOREA／金恩靜","13:19",V+"324"],
+[49,"My Story","JAPAN／嵯神美月","18:07",V+"325"],
+[50,"My Story","JAPAN／沃斯明子","20:24",V+"326"],
+[51,"My Story","JAPAN／上條智之","19:41",V+"327"],
+[52,"My Story","JAPAN／寺本亞紀","18:28",V+"328"],
+[53,"My Story","JAPAN／大內久美","17:25",V+"329"],
+[54,"My Story","JAPAN／山內汐里","21:16",V+"330"],
+[55,"My Story","JAPAN／大田有莉彩","17:39",V+"331"],
+[56,"My Story","JAPAN／岡本記代子","14:27",V+"332"],
+[57,"My Story","TAIWAN／吳姿穎","16:48",V+"333"],
+[58,"My Story","TAIWAN／鄭佩芳","16:25",V+"334"],
+[59,"My Story","TAIWAN／林泔玫","18:43",V+"335"],
+[60,"My Story","TAIWAN／李心慧","15:40",V+"336"],
+[61,"My Story","TAIWAN／顏如吟","15:26",V+"337"],
+[62,"My Story","TAIWAN／陳薇因","15:56",V+"338"],
+[63,"My Story","TAIWAN／曹方怡","15:36",V+"339"],
+[64,"My Story","TAIWAN／蔡佩珊","16:09",V+"340"],
+[65,"影片資料庫","Mega2 計劃","05:53",V+"559&em_idx=2"],
+[66,"影片資料庫","邀約用 ONE PACK","08:26",V+"361"],
+[67,"影片資料庫","Why Synergy－台灣","08:12",V+"362"],
+[68,"影片資料庫","管道的寓言故事","03:32",V+"377"],
+[69,"影片資料庫","NSP Synergy 介紹","02:32",V+"379"],
+[70,"影片資料庫","NSP Synergy 優秀產品力","01:39",V+"381"],
+[71,"影片資料庫","NSP Synergy 產品製程","02:41",V+"384"],
+[72,"世紀研討會","1. 最後悔的三件事－黃潤泰","15:04",V+"557&em_idx=24"],
+[73,"世紀研討會","2. 世紀總裁特講－黃漢泰","51:44",V+"556&em_idx=24"],
+[74,"世紀研討會","3. 三星總裁特講－汪汪","43:02",V+"555&em_idx=24"],
+[75,"世紀研討會","4. 諮詢上線的態度與角色－韓炳崐","39:57",V+"554&em_idx=24"],
+[76,"世紀研討會","5. 透過系統的有效事業開展方法－陳秀智","36:26",V+"549&em_idx=24"],
+[77,"小提醒","電子書：你有買實體書籍了嗎？若還沒有，請和諮詢上線購買","",""],
+[78,"小提醒","客戶管理開始用了嗎？","",""]
+];
+const cats=[...new Set(D.map(x=>x[1]))];
+let cur="全部";
+const $=id=>document.getElementById(id);
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function hi(s,k){s=esc(s);if(!k)return s;const e=esc(k).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");return s.replace(new RegExp(e,"gi"),m=>"<mark>"+m+"</mark>")}
+function chips(){
+  $("chips").innerHTML=["全部",...cats].map(c=>`<button class="chip ${c===cur?"on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+  document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{cur=b.dataset.c;chips();render()});
+}
+function render(){
+  const k=$("q").value.trim();
+  const kk=k.toLowerCase();
+  const rows=D.filter(x=>(cur==="全部"||x[1]===cur)&&(!kk||(x[0]+" "+x[1]+" "+x[2]).toLowerCase().includes(kk)));
+  $("count").textContent=`找到 ${rows.length} 項`;
+  if(!rows.length){$("list").innerHTML='<div class="empty">找不到，換個關鍵字試試</div>';return}
+  let h="",last="",lastS="";
+  for(const x of rows){
+    if(x[1]!==last){h+=`<h2>${esc(x[1])}</h2>`;last=x[1];lastS=""}
+    if(x[5]&&x[5]!==lastS){h+=`<h3>${esc(x[5])}</h3>`;lastS=x[5]}
+    if(!x[4]){h+=`<div class="note"><b>${x[0]}.</b> ${hi(x[2],k)}</div>`;continue}
+    h+=`<div class="item"><div class="no">${x[0]}</div><div class="info"><div class="t">${hi(x[2],k)}</div><div class="d">${x[3]?"片長 "+x[3]:"片長未標示"}</div></div>
+    <div class="btns"><a class="btn go" href="${esc(x[4])}" target="_blank" rel="noopener">開啟</a><button class="btn" data-u="${esc(x[4])}">複製連結</button></div></div>`;
+  }
+  $("list").innerHTML=h;
+  document.querySelectorAll("button[data-u]").forEach(b=>b.onclick=async()=>{
+    try{await navigator.clipboard.writeText(b.dataset.u);b.textContent="已複製 ✓"}catch(e){b.textContent="請長按連結複製"}
+    setTimeout(()=>b.textContent="複製連結",1600);
+  });
+}
+$("q").addEventListener("input",render);
+chips();render();
+</script>
+</body>
+</html>
