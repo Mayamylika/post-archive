@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>限時分享｜甯靜馨室</title>
 <link rel="icon" href="favicon.png">
-<!-- 這是「佔位頁」。檔名固定不改；要開放時，用做好的同名檔整個覆蓋這一頁，再把 sections.json 這一格的 open 改成 true。 -->
+<!-- 限時分享：一則一張 a.card；限時結束就手動刪掉那張卡（和檔案）。 -->
 <style>
 :root{--bg:#f7f6fc;--bg2:#eef1fb;--ink:#1f2550;--sub:#5d648c;--line:#e2e1f0;--gold:#b88a1c;--glass:rgba(255,255,255,.8)}
 html.dark{--bg:#16204a;--bg2:#101838;--ink:#f5f3ff;--sub:#c3c9ee;--line:#33407a;--gold:#ffd77a;--glass:rgba(22,32,74,.72)}
@@ -31,8 +31,8 @@ footer .fbig{font-size:1.7rem;font-weight:900;letter-spacing:.2em;margin-bottom:
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
 /* 共同樣板 v1：彩虹系（每頁一個主色，全家同一套） */
-:root{--ac:#dc6a35;--acL:#ffe4d4;--acB:#ffb48a}
-html.dark{--ac:#ffb48a}
+:root{--ac:#24935f;--acL:#d8f5e5;--acB:#7fe0ad}
+html.dark{--ac:#7fe0ad}
 body{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif}
 header{z-index:5}header::after{content:"";display:block;height:4px;background:linear-gradient(90deg,#ff9cc0,#ffb48a,#ffe066,#7fe0ad,#7ad9e0,#9cc2ff,#c2b0ff,#e3a6f0)}
 .bar .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
@@ -57,10 +57,12 @@ a.card{display:block;text-align:left;text-decoration:none;color:inherit;backgrou
 <body>
 <header><div class="bar"><a class="brand" href="my.html"><img src="mark.png" alt="甯"><span class="bn"><b>甯靜馨室</b><small>MayaMylika</small></span></a><span class="sp"></span><a class="back" href="my.html">← 回到首頁</a><button class="theme" id="tm">☀ 淺色</button></div></header>
 <main>
- <img src="img/maya/t27.jpg" alt="Maya 老師">
+ <img src="img/maya/t08.jpg" alt="Maya 老師">
  <h1>限時分享</h1>
- <p class="line">放一陣子就收起來</p>
- <div class="soon">這裡正在準備中，尚未開放</div><br>
+ <p class="line">貼文出現 7 日內領取</p>
+ <p class="sec">國語重點整理（詳細版試閱）</p>
+ <a class="card" href="review/pdf/ny6a-L07-detail.pdf" download="南一六上國語_第7課_明智的抉擇_重點整理詳細版.pdf"><b>南一　六上國語　第 7 課〈明智的抉擇〉詳細版</b><span>PDF 9 頁｜生字卡、形近字、修辭句型、段落大意｜點一下下載</span></a>
+
  <a class="home" href="my.html">回到首頁</a>
 </main>
 <footer><div class="fbig">甯靜馨室</div><div class="wm">＋−◎★→MayaMylika←★◎−＋</div>© 2026 甯靜馨室</footer>
