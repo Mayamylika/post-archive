@@ -1,0 +1,25 @@
+name: 社群限定每月換鎖
+# 每天台灣時間 00:10 檢查：把 t/_m/<本月>/ 裡預先加密好的頁面放到 t/（內容沒變就不提交）。
+# 加密檔由私人工具預先產生，這裡不含任何密碼。
+on:
+  schedule:
+    - cron: '10 16 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  swap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 換成本月的鎖頁
+        run: |
+          M=$(TZ=Asia/Taipei date +%Y-%m)
+          if [ ! -d "t/_m/$M" ]; then echo "沒有 $M 的預先加密檔，跳過"; exit 0; fi
+          cp t/_m/$M/*.html t/
+          if git diff --quiet -- t; then echo "已是 $M 版"; exit 0; fi
+          git config user.name "monthly-lock-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add t
+          git commit -m "社群限定：換成 $M 的密碼鎖"
+          git push
