@@ -43,7 +43,7 @@ footer{text-align:center;color:#c3c9ee;font-size:.8rem;padding:26px 0 40px}foote
 <p class="lead" id="ld">這裡的東西會越來越多，輸入一次社群密碼就全部看得到</p>
 <button class="go big" id="enter" type="button">🔓 進去看全部</button></div>
 <div id="tools"><input id="q" type="search" placeholder="找找看：課名、科目…" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="搜尋">
-<div class="chips" id="chips"><button class="on" data-g="">全部</button><button data-g="社會">社會</button><button data-g="自然">自然</button><button data-g="國語">國語</button></div></div>
+<div class="chips" id="chips"><button class="on" data-g="">全部</button><button data-g="專注力">專注力</button><button data-g="社會">社會</button><button data-g="自然">自然</button><button data-g="國語">國語</button></div></div>
 <div class="grid" id="grid"></div><div class="empty" id="empty" hidden>沒有找到，換個字試試看</div>
 <footer><a href="../latest.html">← 回到最新分享</a><br>甯靜馨室｜MAIya魔方<br>© 2026 甯靜馨室｜CC BY-NC-ND 4.0</footer></div>
 <div id="zm"><img id="zi" alt=""><button class="go" id="zg" type="button">🔓 進去看全部</button><button class="x" type="button" id="zx">關閉</button></div>
@@ -52,8 +52,8 @@ footer{text-align:center;color:#c3c9ee;font-size:.8rem;padding:26px 0 40px}foote
 <button class="go" id="go" type="submit">打開</button><div id="msg"></div><button class="x" type="button" id="cx">先不要</button></form></div>
 <div id="view"><div class="top"><button id="bk">← 回到 VIP 列表</button><span id="vt"></span></div><iframe id="fr" title="VIP 內容"></iframe></div>
 <script>
-const LIST=[{"f":"soc-f3db6a0752","t":"日本政府如何在臺灣建立統治？","s":"翰林 五下社會｜句子碎片卡＋五色分析","g":"社會","d":"2026-12-16","i":"vip/img/soc-f3db6a0752"},{"f":"sci-b4ed0b9466","t":"植物如何製造養分","s":"康軒 五下自然｜句子碎片卡＋五色分析","g":"自然","d":"2026-12-16","i":"vip/img/sci-b4ed0b9466"},{"f":"zc-7d21c9e0a4","t":"可愛造詞造句 試用版","s":"三家課本三到六年級，每冊一句讓孩子笑出來的造句","g":"國語","d":"2026-12-16","i":"vip/img/zc-7d21c9e0a4"}];
-const P={n:300000,k:[{"s":"aisDfXatTDm89CAIazENtw==","i":"ubO20OVblsBgU04P","w":"HGbVn28kDKEUO+VAH6zoub+CjS6e9XlB7QXQ5fZS2+jJNzFFyozSTU3t5pVv1ABv","u":1809705600000},{"s":"pp+kuSPP4b9d72L7jvmPlw==","i":"Nt3tR4pZ3O10asm8","w":"RQ5v66BQ7bry1nXDxh5xBe8a6dvbYY0JC+7JC4N+aPVi2pTZlEbNk/EyOW6soPn4","u":0},{"s":"22inirizd2e5GctSrgS2NQ==","i":"8L0AYgM9lVM2HbJh","w":"ag+fkS23rlhwDA2mXvD4jd1v6IQLEpVI7Xx3JN3p2+LxNAb1h9RDhv65woe/o1AP","u":0}]},SK='vip-k-2027-05';
+const LIST=[{"f":"fm-60341b830f","t":"專注力 冬至到元宵","s":"六個節日闖關＋7 個小遊戲＋140 頁 PDF","g":"專注力","d":"2026-12-22","i":"vip/img/fm-60341b830f"},{"f":"soc-f3db6a0752","t":"日本政府如何在臺灣建立統治？","s":"翰林 五下社會｜句子碎片卡＋五色分析","g":"社會","d":"2026-12-16","i":"vip/img/soc-f3db6a0752"},{"f":"sci-b4ed0b9466","t":"植物如何製造養分","s":"康軒 五下自然｜句子碎片卡＋五色分析","g":"自然","d":"2026-12-16","i":"vip/img/sci-b4ed0b9466"},{"f":"zc-7d21c9e0a4","t":"可愛造詞造句 試用版","s":"三家課本三到六年級，每冊一句讓孩子笑出來的造句","g":"國語","d":"2026-12-16","i":"vip/img/zc-7d21c9e0a4"}];
+const P={n:300000,k:[{"s":"TkaUvo3AxNo8uI9Jx+HDcA==","i":"CxilPNGT7yrpTCbQ","w":"buSRwXBxYKvDRk4ayb/oiQumbBmvktEwT9sWa6E8z/v0J/i0faZcpcY9G+FmefJ2","u":1809705600000},{"s":"XDRZjcjwwvIhbHCQJaaxMQ==","i":"Z/RW/lQ7XTHdEzsc","w":"fFHsxeW30d78N2NZ/jabKfcDd7jXtPfdLXlRSNTKMhbheWdK/EP4COzbeP7Y3R4K","u":0},{"s":"4ybEdgil6pMO1giHM3cLcA==","i":"b9Z+SyUR2kytDwd+","w":"Y7f1LBnqU9FCFQ1T7aHsRnybK3NoXR5HrFi2Pi66xSJvV7DqrhENY5oGzR2NOB0Q","u":0}]},SK='vip-k-2027-05';
 const $=id=>document.getElementById(id),ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 let G='',want=null,IN=false;
 function draw(){const q=IN?$('q').value.trim().toLowerCase():'';const g=$('grid');g.innerHTML='';let n=0;
@@ -76,7 +76,7 @@ async function unlock(pw){const C=crypto.subtle,now=Date.now();
  return null}
 async function show(i,key){const x=LIST[i];const r=await fetch('vip/c/'+x.f+'.bin',{cache:'no-cache'});const u=new Uint8Array(await r.arrayBuffer());
  const h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},key,u.slice(12)));
- $('fr').srcdoc=h;$('vt').textContent=x.t;$('view').style.display='flex';try{history.pushState({v:1},'','#'+x.f)}catch(e){}}
+ window.VIPKEY=key;$('fr').srcdoc=h;$('vt').textContent=x.t;$('view').style.display='flex';try{history.pushState({v:1},'','#'+x.f)}catch(e){}}
 function zoom(i){$('zi').src=LIST[i].i+'.webp';$('zi').alt=LIST[i].t;$('zm').style.display='block'}
 $('zx').onclick=$('zm').onclick=e=>{if(e.target.id!=='zg')$('zm').style.display='none'};
 $('zg').onclick=()=>{$('zm').style.display='none';pick(-1)};
