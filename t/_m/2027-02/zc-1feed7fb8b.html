@@ -35,6 +35,7 @@ body:not(.in) .card .tx{display:none}body:not(.in) .card .lk{display:none}
 #view{display:none;position:fixed;inset:0;background:#fff;flex-direction:column;z-index:8}
 #view .top{flex:none;display:flex;align-items:center;gap:10px;background:#16204a;padding:8px 12px}
 #view .top button{font:inherit;font-weight:700;border:0;border-radius:99px;padding:6px 16px;cursor:pointer;color:#16204a;background:linear-gradient(90deg,#ff9cc0,#ffb48a,#ffe066,#7fe0ad,#7ad9e0,#9cc2ff,#c2b0ff,#e3a6f0);white-space:nowrap}
+#view .top a{margin-left:auto;flex:none;font-weight:700;border-radius:99px;padding:6px 14px;color:#16204a;background:#fff;text-decoration:none;white-space:nowrap}
 #view .top span{color:#f5f3ff;font-size:.95rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #fr{flex:1;width:100%;border:0;background:#fff}
 footer{text-align:center;color:#c3c9ee;font-size:.8rem;padding:26px 0 40px}footer a{color:#c3c9ee}
@@ -50,7 +51,7 @@ footer{text-align:center;color:#c3c9ee;font-size:.8rem;padding:26px 0 40px}foote
 <div id="pwbox"><form class="in" id="f"><h2>🔒 訂閱者VIP分享</h2><p>請輸入社群裡的密碼</p>
 <input id="pw" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="密碼">
 <button class="go" id="go" type="submit">打開</button><div id="msg"></div><button class="x" type="button" id="cx">先不要</button></form></div>
-<div id="view"><div class="top"><button id="bk">← 回到 VIP 列表</button><span id="vt"></span></div><iframe id="fr" title="VIP 內容"></iframe></div>
+<div id="view"><div class="top"><button id="bk">← 回到 VIP 列表</button><span id="vt"></span><a href="../my.html">🏠 回首頁</a></div><iframe id="fr" title="VIP 內容"></iframe></div>
 <script>
 const LIST=[{"f":"fm-60341b830f","t":"專注力 冬至到元宵","s":"六個節日闖關＋7 個小遊戲＋PDF 檔案","g":"專注力","d":"2026-12-22","i":"vip/img/fm-60341b830f"},{"f":"soc-f3db6a0752","t":"日本政府如何在臺灣建立統治？","s":"翰林 五下社會｜句子碎片卡＋五色分析","g":"社會","d":"2026-12-16","i":"vip/img/soc-f3db6a0752"},{"f":"sci-b4ed0b9466","t":"植物如何製造養分","s":"康軒 五下自然｜句子碎片卡＋五色分析","g":"自然","d":"2026-12-16","i":"vip/img/sci-b4ed0b9466"},{"f":"zc-7d21c9e0a4","t":"可愛造詞造句 試用版","s":"三家課本三到六年級，每冊一句讓孩子笑出來的造句","g":"國語","d":"2026-12-16","i":"vip/img/zc-7d21c9e0a4"}];
 const P={n:300000,k:[{"s":"2v/WGsMqLhHe4OOLXLCh/A==","i":"YTmsYRHL8pUi6HPj","w":"OEuzVdNm5aQya+Ux8eIBsjJP9fefCsHdQYpvHq7GcimpRgP6oUHgE07EJds/Taz1","u":1802016000000},{"s":"Hr/OPfBAozaOISnkGJAtqg==","i":"rYhtCC7Icyi3M2fV","w":"4Tkg88zhvAJ2jGeIdltLJZE74rqylK9ZneZeVMBcS3SWbgOhxZUaRjx8fVtKVMMA","u":0},{"s":"svv3b9vtCIas0xJ6jH171A==","i":"za02HOueLjGFMrK1","w":"DzFu8SwoCRGBi497ciQSHeDX7Quk+uO1UGOAW0d9lfJeT6pQJM+yyPq/fl6Uy1ZI","u":0}]},SK='vip-k-2027-02';
@@ -94,4 +95,7 @@ $('bk').onclick=()=>{closeV();try{history.replaceState(null,'',location.pathname
 window.onpopstate=closeV;
 draw();getKey().then(k=>{if(k)setIn()});
 const h=location.hash.slice(1),hi=LIST.findIndex(x=>x.f===h);if(hi>=0)pick(hi);
-</script></body></html>
+</script><!-- 回首頁鈕 v1（每一頁都要有，貼在 </body> 前面；首頁自己不用） -->
+<style>.gohome{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;display:inline-flex;align-items:center;min-height:50px;padding:0 20px;border-radius:99px;border:2px solid #fff;background:linear-gradient(90deg,#ff9cc0,#ffb48a,#ffe066,#7fe0ad,#7ad9e0,#9cc2ff,#c2b0ff,#e3a6f0);color:#16204a;font:700 18px/1 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.4)}.gohome-sp{height:76px}@media print{.gohome,.gohome-sp{display:none}}</style>
+<div class="gohome-sp" aria-hidden="true"></div><a class="gohome" href="../my.html">🏠 回首頁</a>
+</body></html>

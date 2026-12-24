@@ -68,5 +68,8 @@ a.card{display:block;text-align:left;text-decoration:none;color:inherit;backgrou
 </main>
 <footer><div class="fbig">甯靜馨室</div><div class="wm">＋−◎★→MayaMylika←★◎−＋</div>© 2026 甯靜馨室</footer>
 <script>(function(){var r=document.documentElement,b=document.getElementById('tm');function s(d){r.classList.toggle('dark',d);b.textContent=d?'☀ 淺色':'☾ 深色';try{localStorage.setItem('mf-theme',d?'dark':'light')}catch(e){}}var v=null;try{v=localStorage.getItem('mf-theme')}catch(e){}s(v!=='light');b.onclick=function(){s(!r.classList.contains('dark'))}})();</script>
+<!-- 回首頁鈕 v1（每一頁都要有，貼在 </body> 前面；首頁自己不用） -->
+<style>.gohome{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;display:inline-flex;align-items:center;min-height:50px;padding:0 20px;border-radius:99px;border:2px solid #fff;background:linear-gradient(90deg,#ff9cc0,#ffb48a,#ffe066,#7fe0ad,#7ad9e0,#9cc2ff,#c2b0ff,#e3a6f0);color:#16204a;font:700 18px/1 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.4)}.gohome-sp{height:76px}@media print{.gohome,.gohome-sp{display:none}}</style>
+<div class="gohome-sp" aria-hidden="true"></div><a class="gohome" href="my.html">🏠 回首頁</a>
 </body>
 </html>
