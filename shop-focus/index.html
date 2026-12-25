@@ -25,7 +25,7 @@ const CFG = {
   deadlineLabel: END_LABEL,
   priceNow: 299,
   priceLater: 599, priceLaterTbc: false,
-  priceNote: "下載版（PDF）和網頁版是分開的兩樣東西，各買各的。\n下載版：題目 540 頁＋答案 129 頁＋陪練手冊 73 頁＋學齡前小包，一次付款，要填購買清單。\n會員版（網頁版）：直接訂閱，每月 100 元，不用填清單，在會員 VIP 社群統一發放；線上玩原本冬至到元宵那一套，還有小遊戲。",
+  priceNote: "題目 540 頁＋答案 129 頁＋陪練手冊 73 頁，再送學齡前小包 10 張。\n一次付款，全部是 PDF，自己印。",
   memberAll: "2026 年底前訂閱會員，網頁版和下載版（PDF）都拿得到。",
   vip: "https://mayamylika.github.io/post-archive/t/zc-1feed7fb8b.html",
   join: "https://mayamylika.github.io/post-archive/join.html",
@@ -43,14 +43,11 @@ const CFG = {
   samples: [
     {img:"img/q1.webp", cap:"題目頁｜冬至篇 第 1 關 找湯圓"},
     {img:"img/ans4.webp", cap:"答案指引｜一頁放 4 關的答案，每關都寫「卡在這裡代表什麼」「家長可以這樣幫」"},
-    {img:"img/upcover.webp", cap:"上冊｜七個節日、初階＋進階 392 關，題目有注音"},
     {img:"img/handbook.webp", cap:"陪練手冊｜給大人的 73 頁"},
     {img:"img/week.webp", cap:"陪練手冊裡的七天任務卡｜第一個星期，一天一張，幾分鐘就好"},
     {img:"img/record.webp", cap:"自我紀錄表｜三顆星不是分數：我有看清楚題目、我有回頭檢查、我很專心"},
     {img:"img/adv1.webp", cap:"進階版｜冬至篇・進階 第 1 關：只圈剛好 3 顆湯圓的碗，干擾只差一顆"},
-    {img:"img/guide.webp", cap:"每一篇都有使用說明，給練習的人，也給陪伴的人"},
-    {img:"img/m_forehead.webp", cap:"會員版（網頁）的小遊戲｜萬用額頭猜"},
-    {img:"img/m_tangyuan.webp", cap:"會員版（網頁）的小遊戲｜湯圓記憶翻翻牌"}
+    {img:"img/guide.webp", cap:"每一篇都有使用說明，給練習的人，也給陪伴的人"}
   ],
 
   stuck: {
@@ -63,22 +60,12 @@ const CFG = {
     ]
   },
 
-  blocks: [
-    {k:"右上編號", d:"「專注力 01｜冬至篇」，第幾篇、第幾頁一看就知道。", c:"lav"},
-    {k:"關名＋在練什麼", d:"例如「劃消｜選擇注意」，家長知道這一關練哪一種注意。", c:"sky"},
-    {k:"一句話指令", d:"黃色框，只說一件事：要做什麼、什麼不要做。", c:"lem"},
-    {k:"要找的／不要圈的", d:"先把目標和干擾放在眼前，看清楚再開始。", c:"peach"},
-    {k:"題目區", d:"全部用程式自己畫、答案用程式算過，不是 AI 亂生的圖。", c:"mint"},
-    {k:"自己檢查三格", d:"我有看清楚題目☐、我有檢查☐、我專心了幾分☆，練的是回頭看一次。", c:"pink"}
-  ],
-
   contents: [
-    {t:"① 題目・上冊 409 頁", d:"冬至、聖誕、跨年、小寒大寒、臘八粥、農曆年、元宵七個節日，初階＋進階共 392 關，題目有注音。題型有劃消、數字方格、迷宮、追蹤線、找不同、規律、記憶等。"},
+    {t:"① 題目・上冊 409 頁", d:"七個節日，初階＋進階共 392 關，題目有注音。有迷宮、找不同、密碼、記憶、規律。"},
     {t:"② 題目・下冊 131 頁", d:"經典篇（基本＋進階）加挑戰篇，冬至到元宵五個節日。"},
-    {t:"③ 答案指引 129 頁（另一本）", d:"一頁放 4 關的答案，大人對答案很快：上冊答案 98 頁、下冊答案 30 頁，加 1 頁「怎麼看這本指引」。每一關都寫「卡在這裡代表什麼」和「家長可以這樣幫」。"},
+    {t:"③ 答案指引 129 頁", d:"一頁放 4 關，對答案很快。每一關都寫「卡在這裡代表」和「家長可以這樣幫」。"},
     {t:"④ 大人的：專注力陪練手冊 73 頁", d:"孩子分心、卡住、生氣的時候，家長可以怎麼陪、怎麼說。140 個生活例子、20 個精選詳解、30 句萬用句。"},
     {t:"合計：題目 540 頁＋答案 129 頁＋陪練手冊 73 頁＝742 頁", d:"另外送學齡前小包 10 張（見下方贈品）。全部是 PDF，自己印、想印幾次都可以（限自己家裡或自己班上用）。"},
-    {t:"一天一關", d:"關卡很多，一天一關可以陪孩子做很久；想慢慢做也可以，一關做兩天也很好。"},
     {t:"黑白影印版（團購用）", d:"要給安親班、幼兒園、班級一起用，請私訊我們談團購授權，會另外給省墨、好影印的黑白版。"}
   ],
 
@@ -87,7 +74,7 @@ const CFG = {
   ],
 
   steps: [
-    {t:"選一條路", d:"要下載版：填購買清單，付款後我們把下載連結寄到你的 Email。要會員版（網頁版）：直接訂閱就好，不用填清單，我們在會員 VIP 社群統一發放。"},
+    {t:"買好、下載", d:"付款後，下載連結寄到你的 Email，先存好。"},
     {t:"印一張", d:"彩色、黑白都可以。一次只印今天這一關。"},
     {t:"先說一次", d:"開始前，請孩子用自己的話說「這關要做什麼」。"},
     {t:"做完自己檢查", d:"勾三格、自己回頭看一次，再對答案。看的是有沒有檢查，不只是全對。"}
@@ -119,24 +106,21 @@ const CFG = {
 
   buy: {
     title: "怎麼買",
-    how: "兩條路，分開買：① 下載版（PDF 自己印）＝首發 299 元（原價 599），一定要填購買清單。② 會員版（網頁版，手機、平板線上玩，還有小遊戲）＝直接訂閱就好，每月 100 元，不用填清單，在會員 VIP 社群統一發放。",
+    how: "首發 299 元（原價 599）。付款後，下載連結寄到你的 Email。",
     btn: "填購買清單",
     link: "",
     tbc: false
   },
   web: {
-    title: "網頁版裡有什麼？",
-    lede: "網頁版是會員版（訂閱每月 100 元）才有的，買檔案拿到的是 PDF。手機、平板、電腦打開就能用，分成兩大塊：專注力闖關，和 6 個可以動手玩的小遊戲。",
-    levelsTitle: "🎯 專注力闖關：六個節日，一站一站往上",
+    title: "專注力闖關長這樣",
+    line: "不想印？會員版每月 100 元，手機、平板直接玩。",
     levels: [
       {img:"img/m_web.webp", t:"一個首頁，想玩哪個點哪個", d:"冬至、聖誕、跨年、小寒大寒、農曆年、元宵，每個節日都有初階 28 關、進階 28 關。"},
       {img:"img/m_lv1.webp", t:"28 關分成 7 站", d:"從基本動作開始，再來密碼、規則、陷阱、跟時間比賽，最後全部混在一起。這張是聖誕篇的「找不同」。"},
       {img:"img/m_lv3.webp", t:"每關都寫「練什麼」", d:"這張是冬至密碼卡：看一個、查一個、寫一個。看著螢幕找，用說的、寫在紙上都可以。"},
       {img:"img/m_lv2.webp", t:"進階版難一級", d:"一樣是走迷宮，進階的格子更多，還要邊走邊數。這張是元宵篇・進階。"},
       {img:"img/m_ans.webp", t:"答案另外一頁，附陪玩提示", d:"做完點「答案」對一對，每關都寫「卡在這裡代表什麼」和「家長可以這樣幫」。"}
-    ],
-    gamesTitle: "🎮 6 個小遊戲：點下去就有反應",
-    note: "圖都是真的打開網頁版、玩到一半截下來的畫面。"
+    ]
   },
   member: {
     price: 100,
@@ -255,7 +239,6 @@ figcaption{font-size:14px;color:var(--sub);margin-top:8px}
 .stk h3{font-size:20px;line-height:1.5;margin:6px 0 12px}
 .stk p{font-size:17px;line-height:1.7;margin:0 0 12px}
 .stk b{display:block;font-size:14px;color:var(--acc)}
-.blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
 .blk{border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
 .blk h3{font-size:16px}
 .c-lav{background:var(--lav)}.c-sky{background:var(--sky)}.c-lem{background:var(--lem)}.c-peach{background:var(--peach)}.c-mint{background:var(--mint)}.c-pink{background:var(--pink)}
@@ -275,6 +258,7 @@ figcaption{font-size:14px;color:var(--sub);margin-top:8px}
 .gift .tx{padding:14px 16px}
 .gno{font-size:12px;font-weight:700;color:var(--acc);letter-spacing:.02em}
 /* 價格 */
+.mem1{max-width:560px;margin:18px auto 0;display:grid;grid-template-columns:92px minmax(0,1fr);gap:6px 16px;align-items:center;background:var(--lav);color:#3a2888;border-radius:16px;padding:14px 16px}.mem1 img{grid-row:span 2;border-radius:8px}.mem1 p{font-weight:700}.mem1 .goM{margin:0;justify-self:start;background:#fff;color:#3a2888;border-color:transparent}
 .price{box-shadow:var(--sh);border:2px solid var(--pb);border-radius:20px;padding:28px 22px;text-align:center;background:var(--card);max-width:560px;margin:0 auto}
 .price .old{color:var(--sub);text-decoration:line-through;font-size:20px}
 .price .sub{white-space:pre-line}
@@ -385,16 +369,11 @@ footer{padding:28px 0 40px;text-align:center;color:var(--sub);font-size:14px;bor
 </div>
 
 <section><div class="w"><h2>你是不是也這樣？</h2><ul class="pains" id="pains"></ul><p class="pend" id="painEnd"></p></div></section>
-<section><div class="w"><h2>先看幾頁長什麼樣子</h2><div class="rail" id="samples"></div></div></section>
 <section><div class="w"><h2 id="stuckT"></h2><p class="lede" id="stuckL"></p><div class="stuck" id="stuck"></div></div></section>
-<section><div class="w"><h2>每一頁都有這六個固定區塊</h2><div class="blocks" id="blocks"></div></div></section>
+<section><div class="w"><h2>先看幾頁長什麼樣子</h2><div class="rail" id="samples"></div></div></section>
 <section><div class="w"><h2>下載版裡有什麼</h2><div class="list" id="contents"></div></div></section>
-<section id="web"><div class="w"><h2 id="webT"></h2><p class="lede" id="webLede"></p>
-  <h3 class="webh" id="webLT"></h3><div class="perks" id="webLevels"></div>
-  <h3 class="webh" id="webGT"></h3><div class="perks" id="webGames"></div>
-  <p class="sub" id="webNote" style="margin-top:14px"></p><div style="text-align:center"><button class="goM" type="button" data-go="member">⭐ 看會員版怎麼加入</button></div></div></section>
 <section><div class="w"><h2>再送你</h2><div class="gifts" id="gifts"></div></div></section>
-<section><div class="w"><h2>價格</h2><div class="price" id="price"></div></div></section>
+<section><div class="w"><h2>價格</h2><div class="price" id="price"></div><div class="mem1"><img src="img/m_web.webp" alt="會員版網頁的首頁"><p id="mem1"></p><button class="goM" type="button" data-go="member">看會員版</button></div></div></section>
 <section><div class="w"><h2>怎麼用，四步就好</h2><div class="steps" id="steps"></div></div></section>
 <section><div class="w"><h2>適合誰</h2><div class="fit" id="fit"></div></div></section>
 <section><div class="w"><h2>常見問題</h2><div id="faq"></div></div></section>
@@ -410,6 +389,7 @@ footer{padding:28px 0 40px;text-align:center;color:var(--sub);font-size:14px;bor
   <div class="mprice" id="mPrice"></div>
 </div></div>
 <section><div class="w"><h2>會員可以玩什麼</h2><div class="perks" id="perks"></div><p class="sub" style="margin-top:14px">圖都是真的畫面，點圖可以看介紹。密碼加入後才給。</p></div></section>
+<section><div class="w"><h2 id="webT"></h2><div class="perks" id="webLevels"></div></div></section>
 <section><div class="w"><h2>買檔案和會員差在哪</h2><div style="overflow-x:auto"><table class="cmp" id="cmp"></table></div></div></section>
 <section><div class="w"><h2>怎麼加入，三步就好</h2><div class="steps" id="mHow"></div></div></section>
 <section><div class="w"><h2>會員常見問題</h2><div id="mFaq"></div></div></section>
@@ -431,7 +411,7 @@ const T=o=>o&&o.tbc?`<span class="tbc" title="${esc(o.why||'')}">待確認</span
 const early=Date.now()<new Date(CFG.deadline).getTime();
 const noForm=x=>typeof x==="string"?x.replace(/一定要填購買清單/g,"想買請私訊我們").replace(/，不用填(購買)?清單/g,"").replace(/、不用填清單/g,"").replace(/要填購買清單/g,"想買請私訊我們").replace(/填購買清單/g,"私訊我們"):Array.isArray(x)?x.map(noForm):x&&typeof x==="object"?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,noForm(v)])):x;
 const C=CFG.buy.link?CFG:noForm(CFG);
-if(early){C.priceNote+="\n"+C.memberAll;C.member.lede+=C.memberAll;C.member.faq.forEach(f=>{if(f.aNow)f.a=f.aNow});C.faq.forEach(f=>{if(f.now)f.a+=C.memberAll})}
+if(early){C.member.lede+=C.memberAll;C.member.faq.forEach(f=>{if(f.aNow)f.a=f.aNow});C.faq.forEach(f=>{if(f.now)f.a+=C.memberAll})}
 C.member.compare=C.member.compare.map(x=>early&&x[3]?[x[0],x[1],x[3]]:x.slice(0,3));
 $("brand").textContent=C.brand;$("purpose").textContent=C.purpose;
 $("sale").textContent=C.sale;$("name").textContent=C.name;$("nameSub").textContent=C.nameSub;$("lede").textContent=C.lede;
@@ -441,7 +421,6 @@ $("pains").innerHTML=C.pains.map(p=>`<li>${esc(p)}</li>`).join("");$("painEnd").
 $("stuckT").textContent=C.stuck.title;$("stuckL").textContent=C.stuck.lede;
 $("stuck").innerHTML=C.stuck.items.map(o=>`<div class="stk ${o.c}"><small>${esc(o.k)}</small><h3>${esc(o.see)}</h3><p><b>卡在這裡代表</b>${esc(o.mean)}</p><p><b>家長可以這樣幫</b>${esc(o.help)}</p></div>`).join("");
 $("samples").innerHTML=C.samples.map(s=>`<figure><img src="${esc(s.img)}" alt="${esc(s.cap)}"><figcaption>${esc(s.cap)}</figcaption></figure>`).join("");
-$("blocks").innerHTML=C.blocks.map(b=>`<div class="blk c-${esc(b.c)}"><h3>${esc(b.k)}</h3><p>${esc(b.d)}</p></div>`).join("");
 $("contents").innerHTML=C.contents.map(c=>`<div class="row"><span class="dot">✓</span><div><h3>${esc(c.t)}${T(c)}</h3><p class="sub">${esc(c.d)}</p></div></div>`).join("");
 $("gifts").innerHTML=C.gifts.map((g,i)=>`<div class="gift"><div class="pic${g.img?"":" none"}">${g.img?`<img src="${esc(g.img)}" alt="${esc(g.t)}">`:"（圖待補）"}</div><div class="tx"><div class="gno">贈品 ${i+1}</div><h3>${esc(g.t)}${T(g)}</h3><p class="sub">${esc(g.d)}</p></div></div>`).join("");
 $("steps").innerHTML=C.steps.map(s=>`<div class="step"><h3>${esc(s.t)}</h3><p class="sub">${esc(s.d)}</p></div>`).join("");
@@ -457,8 +436,8 @@ function tick(){
     $("bar").innerHTML=`${esc(C.sale)}｜首發半價 ${C.priceNow} 元，到 ${esc(C.deadlineLabel)}結束　還剩 <b>${d}</b>天<b>${String(h).padStart(2,"0")}</b>:<b>${String(m).padStart(2,"0")}</b>:<b>${String(s).padStart(2,"0")}</b>`;}
   else $("bar").textContent=`${C.sale}｜首發價已結束，現在 ${C.priceLater} 元`;
   $("price").innerHTML=on
-   ?`<div class="old">之後 ${C.priceLater} 元${C.priceLaterTbc?'<span class="tbc">待確認</span>':""}</div><div class="now">${C.priceNow}<small> 元</small></div><div class="until">首發試賣，到 ${esc(C.deadlineLabel)}，等於半價</div><p class="sub">${esc(C.priceNote)}</p><button class="goM" type="button" data-go="member">⭐ 看看會員有什麼</button>`
-   :`<div class="now">${C.priceLater}<small> 元</small></div><p class="sub">${esc(C.priceNote)}</p><button class="goM" type="button" data-go="member">⭐ 看看會員有什麼</button>`;
+   ?`<div class="old">之後 ${C.priceLater} 元${C.priceLaterTbc?'<span class="tbc">待確認</span>':""}</div><div class="now">${C.priceNow}<small> 元</small></div><div class="until">首發試賣，到 ${esc(C.deadlineLabel)}，等於半價</div><p class="sub">${esc(C.priceNote)}</p>`
+   :`<div class="now">${C.priceLater}<small> 元</small></div><p class="sub">${esc(C.priceNote)}</p>`;
 }
 tick();setInterval(()=>{tick()},1000);
 const M=C.member;
@@ -468,8 +447,8 @@ $("mPrice").innerHTML=`${M.period?`<span style="font-weight:700">${esc(M.period)
 const card=(k,link)=>`<div class="perk${link&&k.go?" go":""}"${link&&k.go?` data-sub="${esc(k.go)}" role="button" tabindex="0"`:""}><div class="pic${k.img?"":" none"}">${k.img?`<img src="${esc(k.img)}" alt="${esc(k.t)}" loading="lazy">`:"每週 ＋1"}<span class="lk">🔒 會員</span></div><div class="tx">${k.tag?`<span class="ptg">${esc(k.tag)}</span>`:""}<h3>${esc(k.t)}</h3><p class="sub">${esc(k.d)}</p></div></div>`;
 $("perks").innerHTML=M.perks.map(k=>card(k,1)).join("");
 const WB=C.web,isGame=k=>k.tag==="小遊戲"||k.tag==="雪花";
-$("webT").textContent=WB.title;$("webLede").textContent=WB.lede;$("webLT").textContent=WB.levelsTitle;$("webGT").textContent=WB.gamesTitle;$("webNote").textContent=WB.note;
-$("webLevels").innerHTML=WB.levels.map(k=>card(k)).join("");$("webGames").innerHTML=M.perks.filter(isGame).map(k=>card(k,1)).join("");
+$("webT").textContent=WB.title;$("mem1").textContent=WB.line;
+$("webLevels").innerHTML=WB.levels.map(k=>card(k)).join("");
 $("cmp").innerHTML=M.compare.map((r,i)=>`<tr>${r.map(c=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join("")}</tr>`).join("");
 $("mHow").innerHTML=M.how.map(s=>`<div class="step"><h3>${esc(s.t)}</h3><p class="sub">${esc(s.d)}</p></div>`).join("");
 $("mFaq").innerHTML=M.faq.map(f=>`<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");
