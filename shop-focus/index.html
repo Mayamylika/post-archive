@@ -61,11 +61,11 @@ const CFG = {
   },
 
   contents: [
-    {t:"① 題目・上冊 409 頁", d:"七個節日，初階＋進階共 392 關，題目有注音。有迷宮、找不同、密碼、記憶、規律。"},
-    {t:"② 題目・下冊 131 頁", d:"經典篇（基本＋進階）加挑戰篇，冬至到元宵五個節日。"},
+    {t:"① 題目・上冊 409 頁", d:"七個節日，初階＋進階共 392 關，題目有注音。有迷宮、找不同、密碼、記憶、規律。題目全部用程式自己畫，答案用程式算過。"},
+    {t:"② 題目・下冊 131 頁", d:"經典篇（基本＋進階）加挑戰篇，五個節日，共 75 關。"},
     {t:"③ 答案指引 129 頁", d:"一頁放 4 關，對答案很快。每一關都寫「卡在這裡代表」和「家長可以這樣幫」。"},
     {t:"④ 大人的：專注力陪練手冊 73 頁", d:"孩子分心、卡住、生氣的時候，家長可以怎麼陪、怎麼說。140 個生活例子、20 個精選詳解、30 句萬用句。"},
-    {t:"合計：題目 540 頁＋答案 129 頁＋陪練手冊 73 頁＝742 頁", d:"另外送學齡前小包 10 張（見下方贈品）。全部是 PDF，自己印、想印幾次都可以（限自己家裡或自己班上用）。"},
+    {t:"合計 467 關：題目 540 頁＋答案 129 頁＋陪練手冊 73 頁＝742 頁", d:"另外送學齡前小包 10 張（見下方贈品）。全部是 PDF，自己印、想印幾次都可以（限自己家裡或自己班上用）。"},
     {t:"黑白影印版（團購用）", d:"要給安親班、幼兒園、班級一起用，請私訊我們談團購授權，會另外給省墨、好影印的黑白版。"}
   ],
 
@@ -362,7 +362,6 @@ footer{padding:28px 0 40px;text-align:center;color:var(--sub);font-size:14px;bor
       <h1 id="name"></h1>
       <div class="nsub" id="nameSub"></div>
       <p class="lede" id="lede"></p>
-      <div class="tags" id="tags"></div>
     </div>
     <div class="stack" id="heroImg"></div>
   </div>
@@ -371,7 +370,7 @@ footer{padding:28px 0 40px;text-align:center;color:var(--sub);font-size:14px;bor
 <section><div class="w"><h2>你是不是也這樣？</h2><ul class="pains" id="pains"></ul><p class="pend" id="painEnd"></p></div></section>
 <section><div class="w"><h2 id="stuckT"></h2><p class="lede" id="stuckL"></p><div class="stuck" id="stuck"></div></div></section>
 <section><div class="w"><h2>先看幾頁長什麼樣子</h2><div class="rail" id="samples"></div></div></section>
-<section><div class="w"><h2>下載版裡有什麼</h2><div class="list" id="contents"></div></div></section>
+<section><div class="w"><h2>下載版裡有什麼</h2><div class="tags" id="tags" style="margin-bottom:18px"></div><div class="list" id="contents"></div></div></section>
 <section><div class="w"><h2>再送你</h2><div class="gifts" id="gifts"></div></div></section>
 <section><div class="w"><h2>價格</h2><div class="price" id="price"></div><div class="mem1"><img src="img/m_web.webp" alt="會員版網頁的首頁"><p id="mem1"></p><button class="goM" type="button" data-go="member">看會員版</button></div></div></section>
 <section><div class="w"><h2>怎麼用，四步就好</h2><div class="steps" id="steps"></div></div></section>
