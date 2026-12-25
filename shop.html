@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" class="dark">
+<html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>商店街｜甯靜馨室</title>
 <link rel="icon" href="favicon.png">
-<!-- 這是「佔位頁」。檔名固定不改；要開放時，用做好的同名檔整個覆蓋這一頁，再把 sections.json 這一格的 open 改成 true。 -->
 <style>
 :root{--bg:#f7f6fc;--bg2:#eef1fb;--ink:#1f2550;--sub:#5d648c;--line:#e2e1f0;--gold:#b88a1c;--glass:rgba(255,255,255,.8)}
 html.dark{--bg:#16204a;--bg2:#101838;--ink:#f5f3ff;--sub:#c3c9ee;--line:#33407a;--gold:#ffd77a;--glass:rgba(22,32,74,.72)}
@@ -54,12 +53,22 @@ a.card{display:block;text-align:left;text-decoration:none;color:inherit;backgrou
 .note{color:var(--sub)}
 </style>
 <style>
+/* 配色 v2（她 12/25 喜歡的粉彩）：brand/maiya-v2.css */
+:root{--bg:#fff8fc;--bg2:#fbf5f9;--ink:#43363f;--sub:#66545e;--line:#f1dfe8;--glass:#fff;--ac:#a03d66;--acL:#f8e1eb;--acB:#f3c5d8;--gold:#a03d66}
+html.dark{--bg:#16204a;--bg2:#16204a;--ink:#f5f3ff;--sub:#bcc3ea;--line:#33407a;--glass:#1d2859;--ac:#ffb9d3;--gold:#ffb9d3}
+body{background:linear-gradient(var(--bg),var(--bg2))}
+header::after,h1,.home,footer::before,.gohome{background-image:linear-gradient(90deg,#f8e1eb,#fdeadb,#fef3c5,#d9f8d9,#d2f5f7,#d8e9fb,#e1dbfd)!important}
+.box{border:0;border-radius:24px;box-shadow:0 4px 16px rgba(143,58,92,.11);border-top:8px solid #f8d4e2}.box.sub{border-top-color:#d9f8d9}
+.btn,html.dark .btn{background:#f8d4e2;color:#8a2f55;padding:11px 24px}.box.sub .btn{background:#d9f8d9;color:#185a2b}
+.home{color:#43363f}footer .fbig{background:none;color:var(--ink)}.theme{min-height:40px}
+main img{box-shadow:0 6px 20px rgba(143,58,92,.18)}
+</style>
+<style>
 .box{text-align:center}.box p{margin:6px 0 10px}
-.ptag{display:flex;gap:6px;justify-content:center}.ptag span{font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:#dbe9fe;color:#1d4f9e}.ptag span:first-child{background:linear-gradient(90deg,#ff9cc0,#c2b0ff);color:#16204a}
+.ptag{display:flex;gap:6px;justify-content:center}.ptag span{font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:#dbe9fe;color:#1d4f9e}.ptag span:first-child{background:#e1dbfd;color:#3a2888}
 .price{font-size:1.5rem;font-weight:900;color:var(--ac)}.price small{display:block;font-size:.85rem;font-weight:500;color:var(--sub)}
 .gift{background:var(--acL);color:#16204a;border-radius:12px;padding:8px 12px;font-weight:600}
 .btn.small{font-size:.85rem;padding:6px 14px}
-.box.sub{border-left-color:#7fe0ad}
 </style>
 </head>
 <body>
@@ -69,28 +78,27 @@ a.card{display:block;text-align:left;text-decoration:none;color:inherit;backgrou
  <h1>商店街</h1>
  <p class="line">如果還想要更多，請我喝杯下午茶</p>
 
-<!-- ===== 一個品項一個 box。表單連結到了：把 span.btn.off 換成 <a class="btn" href="表單網址" target="_blank">我要訂購</a> ===== -->
+<!-- ===== 一個品項一個 box，介紹頁各自放一個資料夾（專注力＝shop-focus/，由 make-site-ready.py 產生） ===== -->
  <div class="box">
  <p class="ptag"><span>MAIya魔方</span><span>專注力</span></p>
- <h2>節慶專注力｜冬至到元宵 全套</h2>
- <p>一整套，有初階也有進階<br>全部 140 張<br>冬至、聖誕、跨年、過年、元宵</p>
- <p class="price">單買 199 元<small>寄檔案給你，自己印</small></p>
- <p class="gift">🎁 買的人每超過 100 位<br>就開始加送東西</p>
- <span class="btn off">訂購表單準備中</span>
+ <h2>節慶專注力學習單＋陪練手冊</h2>
+ <p>下載版（PDF），自己印<br>題目 540 頁＋答案 129 頁<br>陪練手冊 73 頁<br>冬至、聖誕、跨年、過年、元宵</p>
+ <p class="price">299 元<small>原價 599，首發價到 2026 年底</small></p>
+ <a class="btn" href="shop-focus/">看內容、怎麼買</a>
  </div>
 
  <div class="box sub">
- <h2>這個月進訂閱社群</h2>
- <p>整套都在裡面<br>手機上就能直接玩，也可以印</p>
- <a class="btn" href="join.html">到社群入口</a><br>
- <span class="btn off small">訂閱社群會員登記收贈品（表單準備中）</span>
+ <h2>專注力 會員版</h2>
+ <p>每月 100 元，手機上直接玩<br>還有小遊戲<br>2026 年底前訂閱，PDF 也一起給</p>
+ <a class="btn" href="shop-focus/#member">看會員有什麼</a><br>
+ <a class="btn" href="t/zc-1feed7fb8b.html">🔒 已經是會員，從這裡進</a>
  </div>
 <!-- ===== 只改到這裡 ===== -->
 
  <a class="home" href="my.html">回到首頁</a>
 </main>
 <footer><div class="fbig">甯靜馨室</div><div class="wm">＋−◎★→MAIya魔方←★◎−＋</div>© 2026 甯靜馨室</footer>
-<script>(function(){var r=document.documentElement,b=document.getElementById('tm');function s(d){r.classList.toggle('dark',d);b.textContent=d?'☀ 淺色':'☾ 深色';try{localStorage.setItem('mf-theme',d?'dark':'light')}catch(e){}}var v=null;try{v=localStorage.getItem('mf-theme')}catch(e){}s(v!=='light');b.onclick=function(){s(!r.classList.contains('dark'))}})();</script>
+<script>(function(){var r=document.documentElement,b=document.getElementById('tm');function s(d){r.classList.toggle('dark',d);b.textContent=d?'☀ 淺色':'☾ 深色';try{localStorage.setItem('mf-theme',d?'dark':'light')}catch(e){}}var v=null;try{v=localStorage.getItem('mf-theme')}catch(e){}s(v==='dark');b.onclick=function(){s(!r.classList.contains('dark'))}})();</script>
 <!-- 回首頁鈕 v1（每一頁都要有，貼在 </body> 前面；首頁自己不用） -->
 <style>.gohome{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;display:inline-flex;align-items:center;min-height:50px;padding:0 20px;border-radius:99px;border:2px solid #fff;background:linear-gradient(90deg,#ff9cc0,#ffb48a,#ffe066,#7fe0ad,#7ad9e0,#9cc2ff,#c2b0ff,#e3a6f0);color:#16204a;font:700 18px/1 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.4)}.gohome-sp{height:76px}@media print{.gohome,.gohome-sp{display:none}}</style>
 <div class="gohome-sp" aria-hidden="true"></div><a class="gohome" href="my.html">🏠 回首頁</a>

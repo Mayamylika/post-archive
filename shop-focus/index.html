@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>節慶專注力學習單＋陪練手冊｜MAIya魔方</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+<script>
+const END_AT = "2026-12-31T23:59:59+08:00";
+const END_LABEL = "2026 年底（2027 年起 599）";
+const CFG = {
+  brand: "MAIya魔方",
+  purpose: "專注力",
+  sign: "甯靜馨室",
+  sale: "MAIya 魔方 首發試賣",
+
+  name: "節慶專注力學習單＋陪練手冊",
+  nameSub: "冬至・聖誕・跨年・農曆年・元宵",
+  lede: "孩子的學習單＋大人的陪練手冊，一套買齊。一天一關，五到十分鐘，從冬至玩到元宵，練的是「看清楚、找下去、回頭檢查」。",
+  tags: [ {n:"540", t:"頁題目（上下兩冊）"}, {n:"129", t:"頁答案指引（一頁 4 關）"}, {n:"73", t:"頁陪練手冊（給大人）"}, {n:"7", t:"個節日：冬至到元宵"} ],
+
+  deadline: END_AT,
+  deadlineLabel: END_LABEL,
+  priceNow: 299,
+  priceLater: 599, priceLaterTbc: false,
+  priceNote: "下載版（PDF）和網頁版是分開的兩樣東西，各買各的。\n下載版：題目 540 頁＋答案 129 頁＋陪練手冊 73 頁＋學齡前小包，一次付款，要填購買清單。\n會員版（網頁版）：直接訂閱，每月 100 元，不用填清單，在會員 VIP 社群統一發放；線上玩原本冬至到元宵那一套，還有小遊戲。",
+  memberAll: "2026 年底前訂閱會員，網頁版和下載版（PDF）都拿得到。",
+  vip: "https://mayamylika.github.io/post-archive/t/zc-1feed7fb8b.html",
+  join: "https://mayamylika.github.io/post-archive/join.html",
+  home: "https://mayamylika.github.io/post-archive/my.html",
+
+  pains: [
+    "功課寫一寫，眼睛就飄走了；大人一直喊「專心！」，兩邊都好累。",
+    "題目明明會，卻是看錯、漏看、跳一行。",
+    "想陪孩子練專注，卻不知道從哪裡開始、一次要練多久。",
+    "現在到處都是短影音，不只孩子，大人也很難靜下來。",
+    "外面的練習本像考卷，孩子一看就不想做。"
+  ],
+  painEnd: "這不是誰不夠努力。專注力是可以一點一點練出來的。",
+
+  samples: [
+    {img:"img/q1.webp", cap:"題目頁｜冬至篇 第 1 關 找湯圓"},
+    {img:"img/ans4.webp", cap:"答案指引｜一頁放 4 關的答案，每關都寫「卡在這裡代表什麼」「家長可以這樣幫」"},
+    {img:"img/upcover.webp", cap:"上冊｜七個節日、初階＋進階 392 關，題目有注音"},
+    {img:"img/handbook.webp", cap:"陪練手冊｜給大人的 73 頁"},
+    {img:"img/adv1.webp", cap:"進階版｜冬至篇・進階 第 1 關：只圈剛好 3 顆湯圓的碗，干擾只差一顆"},
+    {img:"img/guide.webp", cap:"每一篇都有使用說明，給練習的人，也給陪伴的人"},
+    {img:"img/m_forehead.webp", cap:"會員版（網頁）的小遊戲｜萬用額頭猜"},
+    {img:"img/m_tangyuan.webp", cap:"會員版（網頁）的小遊戲｜湯圓記憶翻翻牌"}
+  ],
+
+  blocks: [
+    {k:"右上編號", d:"「專注力 01｜冬至篇」，第幾篇、第幾頁一看就知道。", c:"lav"},
+    {k:"關名＋在練什麼", d:"例如「劃消｜選擇注意」，家長知道這一關練哪一種注意。", c:"sky"},
+    {k:"一句話指令", d:"黃色框，只說一件事：要做什麼、什麼不要做。", c:"lem"},
+    {k:"要找的／不要圈的", d:"先把目標和干擾放在眼前，看清楚再開始。", c:"peach"},
+    {k:"題目區", d:"全部用程式自己畫、答案用程式算過，不是 AI 亂生的圖。", c:"mint"},
+    {k:"自己檢查三格", d:"我有看清楚題目☐、我有檢查☐、我專心了幾分☆，練的是回頭看一次。", c:"pink"}
+  ],
+
+  contents: [
+    {t:"① 題目・上冊 409 頁", d:"冬至、聖誕、跨年、小寒大寒、臘八粥、農曆年、元宵七個節日，初階＋進階共 392 關，題目有注音。題型有劃消、數字方格、迷宮、追蹤線、找不同、規律、記憶等。"},
+    {t:"② 題目・下冊 131 頁", d:"經典篇（基本＋進階）加挑戰篇，冬至到元宵五個節日。"},
+    {t:"③ 答案指引 129 頁（另一本）", d:"一頁放 4 關的答案，大人對答案很快：上冊答案 98 頁、下冊答案 30 頁，加 1 頁「怎麼看這本指引」。每一關都寫「卡在這裡代表什麼」和「家長可以這樣幫」。"},
+    {t:"④ 大人的：專注力陪練手冊 73 頁", d:"孩子分心、卡住、生氣的時候，家長可以怎麼陪、怎麼說。140 個生活例子、20 個精選詳解、30 句萬用句。"},
+    {t:"合計：題目 540 頁＋答案 129 頁＋陪練手冊 73 頁＝742 頁", d:"另外送學齡前小包 10 張（見下方贈品）。全部是 PDF，自己印、想印幾次都可以（限自己家裡或自己班上用）。"},
+    {t:"一天一關", d:"關卡很多，一天一關可以陪孩子做很久；想慢慢做也可以，一關做兩天也很好。"},
+    {t:"黑白影印版（團購用）", d:"要給安親班、幼兒園、班級一起用，請私訊我們談團購授權，會另外給省墨、好影印的黑白版。"}
+  ],
+
+  gifts: [
+    {t:"學齡前小包 10 張", d:"五個節日、每個節日兩種玩法，家裡有小小孩也能一起玩。附答案、彩色與黑白各一份。", img:"img/pre1.webp", ok:true}
+  ],
+
+  steps: [
+    {t:"選一條路", d:"要下載版：填購買清單，付款後我們把下載連結寄到你的 Email。要會員版（網頁版）：直接訂閱就好，不用填清單，我們在會員 VIP 社群統一發放。"},
+    {t:"印一張", d:"彩色、黑白都可以。一次只印今天這一關。"},
+    {t:"先說一次", d:"開始前，請孩子用自己的話說「這關要做什麼」。"},
+    {t:"做完自己檢查", d:"勾三格、自己回頭看一次，再對答案。看的是有沒有檢查，不只是全對。"}
+  ],
+
+  fitYes: [
+    "家裡有學齡前到國小的孩子，想一起玩、一起練",
+    "想陪孩子練專注，但不想像在寫考卷",
+    "安親班、幼兒園、課後班的老師，想要現成好印的練習",
+    "大人自己也想找回一點「靜下來」的感覺"
+  ],
+  fitNo: [
+    "想要保證分數或成績的人（這是練習，不保證結果）",
+    "需要評估或治療的情況，請找醫師或專業人員",
+    "想要實體書的人（這是 PDF）",
+  ],
+
+  faq: [
+    {q:"買了以後怎麼收到？", a:"填購買清單、付款後，我們把下載連結寄到你的 Email，請先下載存好。陪練手冊也是 PDF，一起給。"},
+    {q:"下載版和會員版差在哪？", a:"下載版＝一次付款、要填購買清單，拿到全部 PDF，自己印。會員版＝直接訂閱每月 100 元、不用填清單，網頁版在會員 VIP 社群統一發放，手機、平板上直接玩，還有小遊戲和每週新分享。", now:true},
+    {q:"可以先免費看看嗎？", a:"可以。免費包有冬至篇試看 14 頁＋陪練手冊試讀幾題，連結在貼文留言區。"},
+    {q:"是實體書嗎？", a:"不是，是數位檔案，自己列印使用。"},
+    {q:"可以團購嗎？", a:"可以。請先買一份，再私訊我們，我們會授權你在班上使用黑白影印版，團購價私訊報價。適合安親班、幼兒園、班級一起用。"},
+    {q:"一定要彩色列印嗎？", a:"不用，黑白也能做。只有元宵篇的「顏色念念看」需要彩色。"},
+    {q:"學習單上有寫年級嗎？", a:"沒有。專注力不分年級，從簡單的基礎開始，順了再做進階。"},
+    {q:"可以退款嗎？", a:"這是不用實體媒介的數位內容，依規定可以不適用七天鑑賞期，但我們會在你付款前先說明，請你回覆「同意」再付款。如果檔案打不開或有問題，我們一定會處理。"},
+    {q:"發現錯字怎麼辦？", a:"請告訴我們，修好後用 Email 補寄新版給你。"}
+  ],
+
+  buy: {
+    title: "怎麼買",
+    how: "兩條路，分開買：① 下載版（PDF 自己印）＝首發 299 元（原價 599），一定要填購買清單。② 會員版（網頁版，手機、平板線上玩，還有小遊戲）＝直接訂閱就好，每月 100 元，不用填清單，在會員 VIP 社群統一發放。",
+    btn: "填購買清單",
+    link: "",
+    tbc: false
+  },
+  web: {
+    title: "網頁版裡有什麼？",
+    lede: "網頁版是會員版（訂閱每月 100 元）才有的，買檔案拿到的是 PDF。手機、平板、電腦打開就能用，分成兩大塊：專注力闖關，和 6 個可以動手玩的小遊戲。",
+    levelsTitle: "🎯 專注力闖關：六個節日，一站一站往上",
+    levels: [
+      {img:"img/m_web.webp", t:"一個首頁，想玩哪個點哪個", d:"冬至、聖誕、跨年、小寒大寒、農曆年、元宵，每個節日都有初階 28 關、進階 28 關。"},
+      {img:"img/m_lv1.webp", t:"28 關分成 7 站", d:"從基本動作開始，再來密碼、規則、陷阱、跟時間比賽，最後全部混在一起。這張是聖誕篇的「找不同」。"},
+      {img:"img/m_lv3.webp", t:"每關都寫「練什麼」", d:"這張是冬至密碼卡：看一個、查一個、寫一個。看著螢幕找，用說的、寫在紙上都可以。"},
+      {img:"img/m_lv2.webp", t:"進階版難一級", d:"一樣是走迷宮，進階的格子更多，還要邊走邊數。這張是元宵篇・進階。"},
+      {img:"img/m_ans.webp", t:"答案另外一頁，附陪玩提示", d:"做完點「答案」對一對，每關都寫「卡在這裡代表什麼」和「家長可以這樣幫」。"}
+    ],
+    gamesTitle: "🎮 6 個小遊戲：點下去就有反應",
+    note: "圖都是真的打開網頁版、玩到一半截下來的畫面。"
+  },
+  member: {
+    price: 100,
+    period: "每月", periodTbc: false, periodWhy: "",
+    title: "加入會員，線上直接玩",
+    lede: "每月 100 元。買檔案拿到的是 PDF，印出來寫；加入會員，手機、平板打開就能玩：專注力網頁版、剪雪花寄卡片、小遊戲，每週還有新分享。",
+    perks: [
+      {img:"img/m_web.webp", tag:"專注力", go:"", t:"專注力闖關", d:"冬至到元宵六個節日，每個節日初階 28 關、進階 28 關，附答案和陪玩提示。手機、平板打開就能用，不用印。"},
+      {img:"img/m_cook.webp", tag:"小遊戲", go:"games", t:"冬至煮湯圓", d:"搓圓、下鍋、等它浮起來才能撈。太早撈，湯圓會搖一搖告訴你「還沒熟」；第 2 關只能撈粉紅色的。練等待，也練看清楚再動手。"},
+      {img:"img/m_match.webp", tag:"小遊戲", go:"games", t:"冬至聖誕配對樂", d:"連連看、翻牌記憶、配影子，三種玩法。配對了會連起來，配錯了會提醒「再看一次，哪裡不一樣？」"},
+      {img:"img/m_tangyuan.webp", tag:"小遊戲", go:"games", t:"湯圓記憶翻翻牌", d:"一次翻兩張，一樣就留著，不一樣就蓋回去。5 關，從 3 對到 12 對，會幫你數翻了幾次。"},
+      {img:"img/m_forehead.webp", tag:"小遊戲", go:"games", t:"萬用額頭猜", d:"手機舉在額頭前，靠問問題猜答案，大家只能回答「是」或「不是」。有動物、職業、生活物品、心情等題目，會記猜中幾張。"},
+      {img:"img/m_snow.webp", tag:"雪花", go:"snow", t:"剪雪花・寄卡片", d:"在摺好的三角形上用手指畫線剪，旁邊馬上看到展開的雪花；放上卡片寫祝福，存成圖片寄給朋友。"},
+      {img:"img/m_city.webp", tag:"雪花", go:"city", t:"雪花小城市", d:"剪好的雪花飄在天上、貼在窗戶上，再放房子、聖誕樹、雪人，蓋一座自己的下雪小城市。"},
+      {img:"", tag:"每週", go:"", t:"每週新分享", d:"會員專區每週加一個新東西：學習單、小網頁、小遊戲，會越來越多。"}
+    ],
+    compare: [
+      ["", "下載版（買檔案）", "會員版（訂閱）"],
+      ["價格", "一次付清", "每月 100 元"],
+      ["拿到什麼", "PDF：題目上下兩冊＋答案指引＋陪練手冊＋學齡前小包", "網頁版（原本冬至到元宵那套），線上直接玩", "網頁版，線上直接玩；2026 年底前訂閱，PDF 也一起給"],
+      ["怎麼用", "自己印出來寫", "手機、平板、電腦打開就玩"],
+      ["專注力", "✓ 題目 540 頁＋答案 129 頁（PDF）", "✓ 網頁版：六個節日，各有初階 28 關＋進階 28 關", "✓ 網頁版六個節日，各 56 關＋PDF 全套"],
+      ["小遊戲", "—", "✓ 6 個（含剪雪花、雪花小城市）"],
+      ["每週新分享", "—", "✓"]
+    ],
+    how: [
+      {t:"直接訂閱", d:"會員版只要訂閱就好，每月 100 元，不用填購買清單。"},
+      {t:"進會員 VIP 社群", d:"網頁版、小遊戲、每週新分享，都在會員 VIP 社群統一發放。"},
+      {t:"打開就玩", d:"一個入口、一個密碼，全部都在裡面。密碼每個月會換，打不開就來跟我們拿新的。"}
+    ],
+    pages: [
+      {id:"snow", tab:"❄️ 剪雪花寄卡片", title:"剪雪花・寄卡片", lede:"把紙摺成三角形，用手指在上面畫線剪，打開就是一朵只屬於你的對稱雪花。再把雪花放到卡片上、寫一句祝福，存成圖片寄給朋友。",
+       img:"img/m_snow.webp", img2:"img/m_snowcard.webp", points:["手畫剪、點點連線剪，兩種剪法","可以對折 6～16 份，每次都剪出不一樣的雪花","上一步、下一步，剪錯了也不怕","卡片寫上祝福字，存成圖片就能傳給家人朋友"], fit:"適合聖誕、冬天、寒假，親子一起做，也適合當班級的節慶小活動。"},
+      {id:"city", tab:"🏙️ 雪花小城市", title:"雪花小城市", lede:"一樣先剪雪花，但這次不是寄卡片：把雪花和房子、高樓、聖誕樹、路燈、雪人排在一起，蓋出一座下雪的小城市。",
+       img:"img/m_city.webp", img2:"img/m_citybuild.webp", points:["先剪雪花，再蓋城市，兩步就好","雪花可以貼在窗戶上當窗花，晚上窗戶會亮起來","房子、樹、雪人都能拖著走、變大變小、轉方向","蓋好存成圖片，分享給家人朋友"], fit:"適合喜歡動手、喜歡蓋東西的孩子，剪完卡片還想再玩的時候。"},
+      {id:"games", tab:"🎮 小遊戲", title:"小遊戲", lede:"全家一起玩、一個人也能玩的小遊戲，玩著玩著就練到等待、記憶、觀察和提問。會員專區會一直加新的。",
+       games:["冬至煮湯圓","冬至聖誕配對樂","湯圓記憶翻翻牌","萬用額頭猜" 
+       ], fit:"小遊戲會隨著每週新分享慢慢變多。"}
+    ],
+    faq: [
+      {q:"會員有 PDF 可以印嗎？", a:"會員是線上玩的網頁版。想要印出來寫的 PDF，請選「買檔案」。", aNow:"有。2026 年底前訂閱的會員，網頁版和下載版（PDF）都拿得到，在 VIP 專區自己下載。"},
+      {q:"小遊戲會再增加嗎？", a:"會。每週新分享會一直放進會員專區。"},
+      {q:"會員怎麼收費？", a:"每月 100 元。密碼每個月換一次，續訂的人我們會給你新的密碼。"}
+    ]
+  },
+  memberLine: "還想先看看？貼文留言區有免費包：冬至篇試看＋陪練手冊試讀。",
+};
+</script>
+
+<style>
+:root{color-scheme:light;
+--bg:#fff8fc;--ink:#43363f;--sub:#66545e;--line:#f1dfe8;--card:#fff;
+--pink:#f8e1eb;--peach:#fdeadb;--lem:#fef3c5;--mint:#d9f8d9;--mintD:#185a2b;--aqua:#d2f5f7;--sky:#d8e9fb;--skyD:#173f6d;
+--lav:#e1dbfd;--lavD:#3a2888;--plum:#eedcf6;--acc:#a03d66;--accL:#f8e1eb;--pb:#f3c5d8;--main:#f8d4e2;--mainT:#8a2f55;--sel:#f0bcd2;--selT:#74264a;--sh:0 2px 10px rgba(143,58,92,.07)}
+:root[data-theme=dark]{color-scheme:dark;--acc:#ffb9d3;--accL:#3a2c5e;--bg:#16204a;--ink:#f5f3ff;--sub:#bcc3ea;--line:#33407a;--card:#1d2859;--pb:#6b5a96;--main:#f3c5d8;--mainT:#6d2344;--sel:#f3c5d8;--selT:#6d2344;--sh:none}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+.w{max-width:1100px;margin:0 auto;padding:0 18px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(24px,4vw,34px);line-height:1.2;margin:0 0 22px;font-weight:900}
+h3{margin:0 0 6px;font-size:18px}
+p{margin:0}
+.sub{color:var(--sub)}
+/* 倒數條 */
+#bar{position:sticky;top:0;z-index:5;background:var(--main);color:var(--mainT);text-align:center;padding:9px 12px;font-weight:700;font-size:15px}
+#bar b{font-variant-numeric:tabular-nums;background:rgba(255,255,255,.65);padding:1px 7px;border-radius:6px;margin:0 2px}
+/* 頂列 */
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0}
+.mbt{background:var(--lav);color:#3a2888;text-decoration:none;font:700 12px/1 "Noto Sans TC";padding:6px 11px;border-radius:99px}
+.right{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.ptag{background:var(--sky);color:#173f6d;font-size:13px;font-weight:700;padding:3px 12px;border-radius:99px}
+button{font:inherit;cursor:pointer}
+.tb{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;min-height:36px}
+.tb:focus-visible,.buy a:focus-visible,summary:focus-visible{outline:3px solid var(--lavD);outline-offset:2px}
+/* 主視覺 */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:34px;align-items:center;padding:24px 0 56px}
+.sale{display:inline-block;background:var(--lem);color:#5a4a02;font-weight:700;padding:4px 14px;border-radius:99px;font-size:14px;margin-bottom:14px}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.08;margin:0 0 6px;font-weight:900}
+.nsub{font-size:clamp(16px,2.4vw,20px);color:var(--lavD);font-weight:700;margin-bottom:16px}
+:root[data-theme=dark] .nsub{color:#c9b8ff}
+.lede{font-size:18px;margin-bottom:22px}
+.tags{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.tag{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card)}
+.tag b{display:block;font-size:30px;line-height:1.1;color:var(--acc);font-weight:900}
+.tag span{font-size:13px;color:var(--sub)}
+.stack{position:relative}
+.stack img{border-radius:14px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(60,40,120,.12);background:#fff}
+.stack img+img{position:absolute;width:58%;right:-8px;bottom:-22px;transform:rotate(3deg)}
+/* 痛點 */
+.pains{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.pains li{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--pb);border-radius:12px;padding:12px 16px;font-size:17px}
+.pend{margin-top:18px;font-size:19px;font-weight:700;color:var(--mintD)}
+:root[data-theme=dark] .pend{color:#7fe0b0}
+/* 樣張 */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.rail figure{margin:0;scroll-snap-align:start}
+.rail img{border-radius:12px;border:1px solid var(--line);background:#fff}
+figcaption{font-size:14px;color:var(--sub);margin-top:8px}
+/* 區塊說明 */
+.blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.blk{border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+.blk h3{font-size:16px}
+.c-lav{background:var(--lav)}.c-sky{background:var(--sky)}.c-lem{background:var(--lem)}.c-peach{background:var(--peach)}.c-mint{background:var(--mint)}.c-pink{background:var(--pink)}
+:root[data-theme=dark] .blk{color:#2b2a4a}
+/* 清單 */
+.list{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
+.dot{width:34px;height:34px;border-radius:50%;background:var(--accL);color:var(--acc);display:grid;place-items:center;font-weight:900}
+.webh{margin:26px 0 12px;font-size:21px}
+.perk .pic.none{display:grid;place-items:center;background:var(--accL);color:var(--acc);font-weight:900;font-size:26px}
+/* 贈品 */
+.gifts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.gift{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;display:flex;flex-direction:column}
+.gift .pic{background:var(--accL);aspect-ratio:4/3;overflow:hidden;display:grid;place-items:center}
+.gift .pic img{width:78%;margin-top:18px;border-radius:8px 8px 0 0;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.gift .pic.none{color:var(--acc);font-weight:700}
+.gift .tx{padding:14px 16px}
+.gno{font-size:12px;font-weight:700;color:var(--acc);letter-spacing:.02em}
+/* 價格 */
+.price{box-shadow:var(--sh);border:2px solid var(--pb);border-radius:20px;padding:28px 22px;text-align:center;background:var(--card);max-width:560px;margin:0 auto}
+.price .old{color:var(--sub);text-decoration:line-through;font-size:20px}
+.price .sub{white-space:pre-line}
+.price .now{font-size:64px;font-weight:900;color:var(--acc);line-height:1.1}
+.price .now small{font-size:22px}
+.price .until{font-weight:700;margin:6px 0 12px}
+/* 步驟 */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;counter-reset:s}
+.step{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card)}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--sky);color:#173f6d;font-weight:900;margin-bottom:10px}
+/* 適合 */
+.fit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.fit ul{margin:0;padding-left:1.2em}
+.fit>div{border-radius:16px;padding:18px 20px}
+.yes{background:var(--mint)}.no{background:var(--pink)}
+:root[data-theme=dark] .fit>div{color:#2b2a4a}
+.fit>div,.blk{box-shadow:var(--sh)}.blk{border-color:transparent}.buy a.in{background:none;color:var(--acc);font-size:16px;padding:10px;margin:0;box-shadow:none;text-decoration:underline}
+/* FAQ */
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:17px;min-height:44px}
+details p{padding:0 0 14px}
+/* 購買 */
+.buy{text-align:center}
+.buy a,.buy span.btn{display:inline-block;background:var(--main);color:var(--mainT);box-shadow:var(--sh);font-weight:900;font-size:20px;padding:16px 32px;border-radius:99px;text-decoration:none;margin-top:16px}
+footer{padding:28px 0 40px;text-align:center;color:var(--sub);font-size:14px;border-top:1px solid var(--line)}
+.wm{letter-spacing:.05em;margin-bottom:6px}
+/* 分頁選單 */
+.tabs{background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:8px}
+.tabs .w{display:flex;gap:10px;padding:10px 18px}
+.tabs button{flex:1;border:2px solid var(--pb);background:var(--card);color:var(--ink);border-radius:99px;box-shadow:var(--sh);padding:8px 12px;font-weight:900;font-size:17px;min-height:56px;line-height:1.3}
+.tabs button small{display:block;font-size:12px;font-weight:500;color:var(--sub)}
+.tabs button[aria-selected=true]{border-color:var(--selT);background:var(--sel);color:var(--selT)}.tabs button[aria-selected=true] small{color:var(--selT)}.tabs button[aria-selected=true]::before,.subtabs button[aria-selected=true]::before{content:"✓ "}
+.tabs button:focus-visible,.goM:focus-visible{outline:3px solid var(--lavD);outline-offset:2px}
+.hot{display:inline-block;background:var(--lem);color:#3d2f00;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;margin-left:6px;vertical-align:middle}
+.goM{display:inline-block;margin-top:16px;background:var(--card);border:2px solid var(--pb);color:var(--acc);border-radius:99px;padding:9px 20px;font-weight:700;min-height:44px}
+/* 會員子選單 */
+.subtabs{display:none;gap:8px;flex-wrap:wrap;padding:0 18px 10px;max-width:1100px;margin:0 auto;scrollbar-width:none}
+.subtabs.on{display:flex}
+.subtabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:7px 14px;font-weight:700;font-size:14px;min-height:40px}
+.subtabs button[aria-selected=true]{background:var(--sel);border-color:var(--selT);color:var(--selT)}
+.subtabs button:focus-visible{outline:3px solid var(--lavD);outline-offset:2px}
+.perk.go{cursor:pointer}.perk.go:hover{border-color:var(--acc)}
+.mpage .big{border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative;max-width:760px;margin:0 auto 22px;background:#fff}
+.mpage .big .lk{position:absolute;right:10px;bottom:10px;background:rgba(255,255,255,.92);color:#74264a;font-size:13px;font-weight:700;padding:4px 11px;border-radius:99px}
+.mpage ul.pt{max-width:760px;margin:0 auto;padding:0;list-style:none;display:grid;gap:8px}
+.mpage ul.pt li{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--pb);border-radius:12px;padding:10px 14px}
+.mpage .fitl{max-width:760px;margin:16px auto 0;color:var(--sub)}
+/* 會員頁 */
+.mhero{padding:30px 0 50px;text-align:center}
+.mhero h1{margin-bottom:12px}
+.mhero .lede{max-width:680px;margin:0 auto 18px}
+.mprice{display:inline-block;border:2px solid var(--pb);border-radius:18px;padding:10px 28px;background:var(--card)}
+.mprice b{font-size:52px;color:var(--acc);font-weight:900;line-height:1.1}
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.perk{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+.perk .pic{aspect-ratio:4/3;overflow:hidden;background:#fff;border-bottom:1px solid var(--line);position:relative}
+.perk .pic img{width:100%;height:100%;object-fit:cover;object-position:top}
+.perk .pic .lk{position:absolute;right:8px;bottom:8px;background:rgba(255,255,255,.92);color:#74264a;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px}
+.perk .tx{padding:14px 16px}
+.ptg{display:inline-block;font-size:12px;font-weight:700;color:var(--acc);background:var(--accL);padding:1px 9px;border-radius:99px;margin-bottom:6px}
+.cmp{width:100%;border-collapse:collapse;max-width:760px;margin:0 auto;font-size:16px}
+.cmp th,.cmp td{border-bottom:1px solid var(--line);padding:12px 10px;text-align:center}
+.cmp td:first-child,.cmp th:first-child{min-width:5.2em;text-align:left;font-weight:700}
+.cmp th:last-child,.cmp td:last-child{background:var(--accL)}
+.cmp th:last-child{color:var(--acc);font-weight:900}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.stack{max-width:420px;margin:0 auto 30px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="bar">載入中…</div>
+<div class="w">
+  <div class="top">
+    <a class="mbt" id="brand" href="https://mayamylika.github.io/post-archive/my.html">MAIya魔方</a>
+    <div class="right">
+      <span class="ptag" id="purpose">專注力</span>
+      <button class="tb" id="theme" type="button">☾ 深色</button>
+    </div>
+  </div>
+</div>
+<nav class="tabs" aria-label="選單"><div class="w" role="tablist">
+  <button type="button" role="tab" id="tabShop" aria-selected="true">📄 下載版（買檔案）<small>PDF 印出來寫</small></button>
+  <button type="button" role="tab" id="tabMember" aria-selected="false">⭐ 會員版（訂閱）<span class="hot">雪花＋小遊戲</span><small>線上直接玩</small></button>
+</div>
+<div class="subtabs" id="subtabs" role="tablist" aria-label="會員選單"></div>
+</nav>
+<div id="v-shop">
+<div class="w">
+  <div class="hero">
+    <div>
+      <span class="sale" id="sale"></span>
+      <h1 id="name"></h1>
+      <div class="nsub" id="nameSub"></div>
+      <p class="lede" id="lede"></p>
+      <div class="tags" id="tags"></div>
+    </div>
+    <div class="stack" id="heroImg"></div>
+  </div>
+</div>
+
+<section><div class="w"><h2>你是不是也這樣？</h2><ul class="pains" id="pains"></ul><p class="pend" id="painEnd"></p></div></section>
+<section><div class="w"><h2>先看幾頁長什麼樣子</h2><div class="rail" id="samples"></div></div></section>
+<section><div class="w"><h2>每一頁都有這六個固定區塊</h2><div class="blocks" id="blocks"></div></div></section>
+<section><div class="w"><h2>下載版裡有什麼</h2><div class="list" id="contents"></div></div></section>
+<section id="web"><div class="w"><h2 id="webT"></h2><p class="lede" id="webLede"></p>
+  <h3 class="webh" id="webLT"></h3><div class="perks" id="webLevels"></div>
+  <h3 class="webh" id="webGT"></h3><div class="perks" id="webGames"></div>
+  <p class="sub" id="webNote" style="margin-top:14px"></p><div style="text-align:center"><button class="goM" type="button" data-go="member">⭐ 看會員版怎麼加入</button></div></div></section>
+<section><div class="w"><h2>再送你</h2><div class="gifts" id="gifts"></div></div></section>
+<section><div class="w"><h2>價格</h2><div class="price" id="price"></div></div></section>
+<section><div class="w"><h2>怎麼用，四步就好</h2><div class="steps" id="steps"></div></div></section>
+<section><div class="w"><h2>適合誰</h2><div class="fit" id="fit"></div></div></section>
+<section><div class="w"><h2>常見問題</h2><div id="faq"></div></div></section>
+<section class="buy"><div class="w" id="buy"></div></section>
+</div>
+
+<div id="v-member" hidden>
+<div id="m-intro">
+<div class="w"><div class="mhero">
+  <span class="sale">MAIya 魔方 會員</span>
+  <h1 id="mTitle"></h1>
+  <p class="lede" id="mLede"></p>
+  <div class="mprice" id="mPrice"></div>
+</div></div>
+<section><div class="w"><h2>會員可以玩什麼</h2><div class="perks" id="perks"></div><p class="sub" style="margin-top:14px">圖都是真的畫面，點圖可以看介紹。密碼加入後才給。</p></div></section>
+<section><div class="w"><h2>買檔案和會員差在哪</h2><div style="overflow-x:auto"><table class="cmp" id="cmp"></table></div></div></section>
+<section><div class="w"><h2>怎麼加入，三步就好</h2><div class="steps" id="mHow"></div></div></section>
+<section><div class="w"><h2>會員常見問題</h2><div id="mFaq"></div></div></section>
+</div>
+<div id="m-pages"></div>
+<section class="buy"><div class="w"><h2>加入會員</h2><p style="font-size:18px" id="mJoin"></p><a id="joinA" href="https://mayamylika.github.io/post-archive/join.html">到社群入口訂閱</a><p style="margin-top:14px"><a class="in" id="vipA" href="https://mayamylika.github.io/post-archive/t/zc-1feed7fb8b.html">🔒 已經是會員？從這裡進 VIP 專區</a></p><div><button class="goM" type="button" id="backShop">← 回去看買檔案</button></div></div></section>
+</div>
+
+
+<footer><div class="w"><div class="wm" id="wm"></div><div id="copy"></div></div></footer>
+<style>.gohome{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;display:inline-flex;align-items:center;min-height:50px;padding:0 20px;border-radius:99px;border:2px solid #fff;background:linear-gradient(90deg,#f8e1eb,#fdeadb,#fef3c5,#d9f8d9,#d2f5f7,#d8e9fb,#e1dbfd);color:#43363f;font:700 18px/1 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 4px 16px rgba(143,58,92,.25)}.gohome-sp{height:76px}@media print{.gohome,.gohome-sp{display:none}}</style>
+<div class="gohome-sp" aria-hidden="true"></div><a class="gohome" href="https://mayamylika.github.io/post-archive/my.html">🏠 回首頁</a>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const T=o=>o&&o.tbc?`<span class="tbc" title="${esc(o.why||'')}">待確認</span>`+(o.why?`<span class="why">${esc(o.why)}</span>`:""):"";
+const early=Date.now()<new Date(CFG.deadline).getTime();
+const noForm=x=>typeof x==="string"?x.replace(/一定要填購買清單/g,"想買請私訊我們").replace(/，不用填(購買)?清單/g,"").replace(/、不用填清單/g,"").replace(/要填購買清單/g,"想買請私訊我們").replace(/填購買清單/g,"私訊我們"):Array.isArray(x)?x.map(noForm):x&&typeof x==="object"?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,noForm(v)])):x;
+const C=CFG.buy.link?CFG:noForm(CFG);
+if(early){C.priceNote+="\n"+C.memberAll;C.member.lede+=C.memberAll;C.member.faq.forEach(f=>{if(f.aNow)f.a=f.aNow});C.faq.forEach(f=>{if(f.now)f.a+=C.memberAll})}
+C.member.compare=C.member.compare.map(x=>early&&x[3]?[x[0],x[1],x[3]]:x.slice(0,3));
+$("brand").textContent=C.brand;$("purpose").textContent=C.purpose;
+$("sale").textContent=C.sale;$("name").textContent=C.name;$("nameSub").textContent=C.nameSub;$("lede").textContent=C.lede;
+$("tags").innerHTML=C.tags.map(t=>`<div class="tag"><b>${esc(t.n)}</b><span>${esc(t.t)}</span></div>`).join("");
+$("heroImg").innerHTML=C.samples.slice(0,2).map(s=>`<img src="${esc(s.img)}" alt="${esc(s.cap)}">`).join("");
+$("pains").innerHTML=C.pains.map(p=>`<li>${esc(p)}</li>`).join("");$("painEnd").textContent=C.painEnd;
+$("samples").innerHTML=C.samples.map(s=>`<figure><img src="${esc(s.img)}" alt="${esc(s.cap)}"><figcaption>${esc(s.cap)}</figcaption></figure>`).join("");
+$("blocks").innerHTML=C.blocks.map(b=>`<div class="blk c-${esc(b.c)}"><h3>${esc(b.k)}</h3><p>${esc(b.d)}</p></div>`).join("");
+$("contents").innerHTML=C.contents.map(c=>`<div class="row"><span class="dot">✓</span><div><h3>${esc(c.t)}${T(c)}</h3><p class="sub">${esc(c.d)}</p></div></div>`).join("");
+$("gifts").innerHTML=C.gifts.map((g,i)=>`<div class="gift"><div class="pic${g.img?"":" none"}">${g.img?`<img src="${esc(g.img)}" alt="${esc(g.t)}">`:"（圖待補）"}</div><div class="tx"><div class="gno">贈品 ${i+1}</div><h3>${esc(g.t)}${T(g)}</h3><p class="sub">${esc(g.d)}</p></div></div>`).join("");
+$("steps").innerHTML=C.steps.map(s=>`<div class="step"><h3>${esc(s.t)}</h3><p class="sub">${esc(s.d)}</p></div>`).join("");
+$("fit").innerHTML=`<div class="yes"><h3>適合</h3><ul>${C.fitYes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div class="no"><h3>不適合</h3><ul>${C.fitNo.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
+$("faq").innerHTML=C.faq.map(f=>`<details><summary>${esc(f.q)}${f.tbc?'<span class="tbc">待確認</span>':""}</summary><p>${esc(f.a)}${f.why?`<span class="why">${esc(f.why)}</span>`:""}</p></details>`).join("");
+const B=C.buy;
+$("buy").innerHTML=`<h2>${esc(B.title)}</h2><p style="font-size:18px">${esc(B.how)}${T(B)}</p>${B.link?`<a href="${esc(B.link)}">${esc(B.btn)}</a>`:`<a href="${esc(C.join)}">想買請先私訊我們</a>`}${C.memberLine?`<p class="sub" style="margin-top:10px">${esc(C.memberLine)}</p>`:""}`;
+$("wm").textContent=`＋−◎★→${C.brand}←★◎−＋`;$("copy").textContent=`© 2026 ${C.sign}`;
+const end=new Date(C.deadline).getTime();
+function tick(){
+  const left=end-Date.now(), on=left>0;
+  if(on){const d=Math.floor(left/864e5),h=Math.floor(left/36e5)%24,m=Math.floor(left/6e4)%60,s=Math.floor(left/1e3)%60;
+    $("bar").innerHTML=`${esc(C.sale)}｜首發半價 ${C.priceNow} 元，到 ${esc(C.deadlineLabel)}結束　還剩 <b>${d}</b>天<b>${String(h).padStart(2,"0")}</b>:<b>${String(m).padStart(2,"0")}</b>:<b>${String(s).padStart(2,"0")}</b>`;}
+  else $("bar").textContent=`${C.sale}｜首發價已結束，現在 ${C.priceLater} 元`;
+  $("price").innerHTML=on
+   ?`<div class="old">之後 ${C.priceLater} 元${C.priceLaterTbc?'<span class="tbc">待確認</span>':""}</div><div class="now">${C.priceNow}<small> 元</small></div><div class="until">首發試賣，到 ${esc(C.deadlineLabel)}，等於半價</div><p class="sub">${esc(C.priceNote)}</p><button class="goM" type="button" data-go="member">⭐ 看看會員有什麼</button>`
+   :`<div class="now">${C.priceLater}<small> 元</small></div><p class="sub">${esc(C.priceNote)}</p><button class="goM" type="button" data-go="member">⭐ 看看會員有什麼</button>`;
+}
+tick();setInterval(()=>{tick()},1000);
+const M=C.member;
+$("mJoin").textContent="會員版直接訂閱就好，每月 "+M.price+" 元，在會員 VIP 社群統一發放。"+(early?C.memberAll:"");$("joinA").href=C.join;$("vipA").href=C.vip;
+$("mTitle").textContent=M.title;$("mLede").textContent=M.lede;
+$("mPrice").innerHTML=`${M.period?`<span style="font-weight:700">${esc(M.period)}</span> `:""}<b>${M.price}</b> 元${M.periodTbc?`<span class="tbc" title="${esc(M.periodWhy)}">待確認</span><span class="why">${esc(M.periodWhy)}</span>`:""}`;
+const card=(k,link)=>`<div class="perk${link&&k.go?" go":""}"${link&&k.go?` data-sub="${esc(k.go)}" role="button" tabindex="0"`:""}><div class="pic${k.img?"":" none"}">${k.img?`<img src="${esc(k.img)}" alt="${esc(k.t)}" loading="lazy">`:"每週 ＋1"}<span class="lk">🔒 會員</span></div><div class="tx">${k.tag?`<span class="ptg">${esc(k.tag)}</span>`:""}<h3>${esc(k.t)}</h3><p class="sub">${esc(k.d)}</p></div></div>`;
+$("perks").innerHTML=M.perks.map(k=>card(k,1)).join("");
+const WB=C.web,isGame=k=>k.tag==="小遊戲"||k.tag==="雪花";
+$("webT").textContent=WB.title;$("webLede").textContent=WB.lede;$("webLT").textContent=WB.levelsTitle;$("webGT").textContent=WB.gamesTitle;$("webNote").textContent=WB.note;
+$("webLevels").innerHTML=WB.levels.map(k=>card(k)).join("");$("webGames").innerHTML=M.perks.filter(isGame).map(k=>card(k,1)).join("");
+$("cmp").innerHTML=M.compare.map((r,i)=>`<tr>${r.map(c=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join("")}</tr>`).join("");
+$("mHow").innerHTML=M.how.map(s=>`<div class="step"><h3>${esc(s.t)}</h3><p class="sub">${esc(s.d)}</p></div>`).join("");
+$("mFaq").innerHTML=M.faq.map(f=>`<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");
+const subs=[{id:"intro",tab:"⭐ 會員有什麼"},...M.pages];
+$("subtabs").innerHTML=subs.map(p=>`<button type="button" role="tab" data-sub="${esc(p.id)}">${esc(p.tab)}</button>`).join("");
+const pic=(img,alt)=>`<img src="${esc(img)}" alt="${esc(alt)}" loading="lazy"><span class="lk">🔒 會員</span>`;
+const joinBox=`<section class="buy"><div class="w"><h2>加入會員就能玩</h2><p style="font-size:18px">每月 ${M.price} 元。會員版直接訂閱就好，在會員 VIP 社群統一發放。${early?esc(C.memberAll):""}</p><a href="${esc(C.join)}">到社群入口訂閱</a><div><button class="goM" type="button" data-sub="intro">⭐ 看會員全部有什麼</button></div></div></section>`;
+$("m-pages").innerHTML=M.pages.map(p=>`<div class="mpage" id="m-${esc(p.id)}" hidden>
+ <div class="w"><div class="mhero"><span class="sale">MAIya 魔方 會員</span><h1>${esc(p.title)}</h1><p class="lede">${esc(p.lede)}</p></div></div>
+ <section><div class="w">${p.img?`<div class="big">${pic(p.img,p.title)}</div>`:""}${p.img2?`<div class="big">${pic(p.img2,p.title)}</div>`:""}
+ ${p.points?`<ul class="pt">${p.points.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+ ${p.games?`<div class="perks">${p.games.map(n=>M.perks.find(k=>k.t===n)).map(g=>`<div class="perk"><div class="pic">${pic(g.img,g.t)}</div><div class="tx"><h3>${esc(g.t)}</h3><p class="sub">${esc(g.d)}</p></div></div>`).join("")}</div>`:""}
+ ${p.fit?`<p class="fitl">${esc(p.fit)}</p>`:""}</div></section>${joinBox}</div>`).join("");
+let cur="intro";
+function sub(id){cur=id;$("m-intro").hidden=id!=="intro";M.pages.forEach(p=>$("m-"+p.id).hidden=p.id!==id);
+  document.querySelectorAll("#subtabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.sub===id))}
+function show(v,id){const m=v==="member";$("v-shop").hidden=m;$("v-member").hidden=!m;$("subtabs").classList.toggle("on",m);
+  $("tabShop").setAttribute("aria-selected",!m);$("tabMember").setAttribute("aria-selected",m);
+  if(m)sub(id||"intro");
+  try{history.replaceState(null,"",m?"#member"+((id&&id!=="intro")?"-"+id:""):"#")}catch(e){}window.scrollTo(0,0)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-sub]");if(b)show("member",b.dataset.sub)});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".perk[data-sub]")){e.preventDefault();show("member",e.target.dataset.sub)}});
+$("tabShop").addEventListener("click",()=>show("shop"));
+$("tabMember").addEventListener("click",()=>show("member"));
+$("backShop").addEventListener("click",()=>show("shop"));
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)show(b.dataset.go)});
+if(location.hash.startsWith("#member"))show("member",location.hash.slice(8)||"intro");
+const root=document.documentElement;
+function setTheme(t){root.dataset.theme=t;$("theme").textContent=t==="dark"?"☀ 淺色":"☾ 深色";try{localStorage.setItem("mf-theme",t)}catch(e){}}
+let saved="light";try{saved=localStorage.getItem("mf-theme")||"light"}catch(e){}
+setTheme(saved);
+$("theme").addEventListener("click",()=>setTheme(root.dataset.theme==="dark"?"light":"dark"));
+}
+</script>
+</body>
+</html>
