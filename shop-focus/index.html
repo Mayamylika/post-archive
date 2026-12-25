@@ -45,11 +45,23 @@ const CFG = {
     {img:"img/ans4.webp", cap:"答案指引｜一頁放 4 關的答案，每關都寫「卡在這裡代表什麼」「家長可以這樣幫」"},
     {img:"img/upcover.webp", cap:"上冊｜七個節日、初階＋進階 392 關，題目有注音"},
     {img:"img/handbook.webp", cap:"陪練手冊｜給大人的 73 頁"},
+    {img:"img/week.webp", cap:"陪練手冊裡的七天任務卡｜第一個星期，一天一張，幾分鐘就好"},
+    {img:"img/record.webp", cap:"自我紀錄表｜三顆星不是分數：我有看清楚題目、我有回頭檢查、我很專心"},
     {img:"img/adv1.webp", cap:"進階版｜冬至篇・進階 第 1 關：只圈剛好 3 顆湯圓的碗，干擾只差一顆"},
     {img:"img/guide.webp", cap:"每一篇都有使用說明，給練習的人，也給陪伴的人"},
     {img:"img/m_forehead.webp", cap:"會員版（網頁）的小遊戲｜萬用額頭猜"},
     {img:"img/m_tangyuan.webp", cap:"會員版（網頁）的小遊戲｜湯圓記憶翻翻牌"}
   ],
+
+  stuck: {
+    title: "孩子做錯了，然後呢？",
+    lede: "答案指引不只給答案。每一關都寫孩子可能卡在哪裡，大人可以怎麼幫。下面三則，是從冬至篇挑出來的。",
+    items: [
+      {k:"第 2 關　大桌子找一找", see:"數出來多 1、2 個，或少 1、2 個", mean:"多了，是重複數；少了，是漏看角落。", help:"教孩子「數過就打勾」，或由左到右掃一遍。不要催快。", c:"lem"},
+      {k:"第 11 關　同一堆，分兩次", see:"規則換了，第二次還是照顏色分", mean:"規則換了，他還沒跟上。", help:"換規則以前，請孩子先大聲說「現在照○○分」。", c:"mint"},
+      {k:"第 13 關　顏色念念看", see:"越念越快，錯也越多", mean:"煞車還不穩，先求對，再求快。", help:"第二次只要比第一次錯得少，就值得鼓勵。不要比秒數。", c:"sky"}
+    ]
+  },
 
   blocks: [
     {k:"右上編號", d:"「專注力 01｜冬至篇」，第幾篇、第幾頁一看就知道。", c:"lav"},
@@ -225,6 +237,12 @@ h1{font-size:clamp(34px,6vw,52px);line-height:1.08;margin:0 0 6px;font-weight:90
 .rail img{border-radius:12px;border:1px solid var(--line);background:#fff}
 figcaption{font-size:14px;color:var(--sub);margin-top:8px}
 /* 區塊說明 */
+.stuck{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+.stk{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:18px 18px 8px}
+.stk small{font-size:14px;color:var(--acc);font-weight:700}
+.stk h3{font-size:20px;line-height:1.5;margin:6px 0 12px}
+.stk p{font-size:17px;line-height:1.7;margin:0 0 12px}
+.stk b{display:block;font-size:14px;color:var(--acc)}
 .blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
 .blk{border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
 .blk h3{font-size:16px}
@@ -347,6 +365,7 @@ footer{padding:28px 0 40px;text-align:center;color:var(--sub);font-size:14px;bor
 
 <section><div class="w"><h2>你是不是也這樣？</h2><ul class="pains" id="pains"></ul><p class="pend" id="painEnd"></p></div></section>
 <section><div class="w"><h2>先看幾頁長什麼樣子</h2><div class="rail" id="samples"></div></div></section>
+<section><div class="w"><h2 id="stuckT"></h2><p class="lede" id="stuckL"></p><div class="stuck" id="stuck"></div></div></section>
 <section><div class="w"><h2>每一頁都有這六個固定區塊</h2><div class="blocks" id="blocks"></div></div></section>
 <section><div class="w"><h2>下載版裡有什麼</h2><div class="list" id="contents"></div></div></section>
 <section id="web"><div class="w"><h2 id="webT"></h2><p class="lede" id="webLede"></p>
@@ -398,6 +417,8 @@ $("sale").textContent=C.sale;$("name").textContent=C.name;$("nameSub").textConte
 $("tags").innerHTML=C.tags.map(t=>`<div class="tag"><b>${esc(t.n)}</b><span>${esc(t.t)}</span></div>`).join("");
 $("heroImg").innerHTML=C.samples.slice(0,2).map(s=>`<img src="${esc(s.img)}" alt="${esc(s.cap)}">`).join("");
 $("pains").innerHTML=C.pains.map(p=>`<li>${esc(p)}</li>`).join("");$("painEnd").textContent=C.painEnd;
+$("stuckT").textContent=C.stuck.title;$("stuckL").textContent=C.stuck.lede;
+$("stuck").innerHTML=C.stuck.items.map(o=>`<div class="stk ${o.c}"><small>${esc(o.k)}</small><h3>${esc(o.see)}</h3><p><b>卡在這裡代表</b>${esc(o.mean)}</p><p><b>家長可以這樣幫</b>${esc(o.help)}</p></div>`).join("");
 $("samples").innerHTML=C.samples.map(s=>`<figure><img src="${esc(s.img)}" alt="${esc(s.cap)}"><figcaption>${esc(s.cap)}</figcaption></figure>`).join("");
 $("blocks").innerHTML=C.blocks.map(b=>`<div class="blk c-${esc(b.c)}"><h3>${esc(b.k)}</h3><p>${esc(b.d)}</p></div>`).join("");
 $("contents").innerHTML=C.contents.map(c=>`<div class="row"><span class="dot">✓</span><div><h3>${esc(c.t)}${T(c)}</h3><p class="sub">${esc(c.d)}</p></div></div>`).join("");
