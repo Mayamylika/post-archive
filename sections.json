@@ -200,5 +200,22 @@
   "line": "臉書和其他社群，從這裡進去",
   "href": "join.html",
   "pic": "img/maya/s08.jpg"
+ },
+ "top_free": {
+  "name": "🎁 免費送你",
+  "line": "不用密碼，點開就能看，也可以印",
+  "pic": "img/maya/e05.jpg",
+  "items": [
+   {
+    "name": "專注力闖關 56 關",
+    "line": "冬至＋聖誕，附答案",
+    "href": "free/MAIya-focus-56.pdf"
+   },
+   {
+    "name": "陪練手冊精選 8 頁",
+    "line": "給家長的",
+    "href": "free/MAIya-parent-8.pdf"
+   }
+  ]
  }
 }
