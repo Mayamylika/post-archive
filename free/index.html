@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>免費送你｜甯靜馨室</title>
+<meta name="description" content="甯靜馨室免費送你：學習單、小遊戲、給家長的手冊，每一樣都有編號，點開就能拿。">
+<link rel="icon" href="../favicon.png">
+<meta name="description" content="孩子不會通分，先看少哪一塊，只補那一塊。通分學習單，三面給孩子，一面給大人。">
+<meta property="og:title" content="通分學習單：先看少哪一塊">
+<meta property="og:description" content="會的跳過，只補卡住的那一塊。">
+<meta property="og:image" content="https://mayamylika.github.io/post-archive/free/tongfen/p1.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* 白底、深字、細灰線，顏色只來自縮圖 */
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#222;font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-size:18px;line-height:1.75}
+a{color:inherit}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #d9d9d9}
+.bar{max-width:1000px;margin:0 auto;padding:0 18px;height:64px;display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}.brand img{width:38px;height:38px;border-radius:9px}
+.bn{display:flex;flex-direction:column;line-height:1.1}.bn b{font-size:1.4rem;font-weight:900;letter-spacing:.14em}.bn small{font-size:12px;color:#595959}
+.sp{flex:1}.back{font-size:1rem;text-decoration:none;white-space:nowrap}
+main{max-width:1000px;margin:0 auto;padding:30px 18px;text-align:center}
+h1{font-size:2.1rem;margin:0 0 6px;letter-spacing:.08em}.line{margin:0;color:#595959}
+.pick{margin:18px 0 0}.pick p{margin:0 0 8px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.chips button{font:inherit;min-height:46px;padding:0 16px;border-radius:99px;border:1px solid #bdbdbd;background:#fff;color:#222;cursor:pointer}
+.chips button[aria-pressed=true]{border:2px solid #222;font-weight:900}
+.chips button[aria-pressed=true]::before{content:"✓ "}
+a:focus-visible,button:focus-visible{outline:3px solid #222;outline-offset:3px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px;margin:28px 0}
+.it{border:1px solid #d0d0d0;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:82px}
+.it[hidden]{display:none}.it.hit{border-color:#222;box-shadow:0 0 0 3px #222}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid #e3e3e3}
+.no{font-size:1.5rem;font-weight:900;line-height:1.3}.new{border:1px solid #222;border-radius:99px;padding:2px 14px;font-weight:700;font-size:1rem}
+.it img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-bottom:1px solid #e3e3e3}
+.tx{padding:14px 16px 18px;flex:1;display:flex;flex-direction:column}
+.tx small{font-size:.95rem;color:#595959}.tx h2{font-size:1.3rem;line-height:1.4;margin:2px 0 4px}
+.tx p{margin:0 0 10px;font-size:1rem;line-height:1.6}.tx .l{flex:1}.tx .n{margin:0;font-weight:700}.tx .n[hidden]{display:none}
+.tx a{display:flex;align-items:center;justify-content:center;min-height:50px;border:1.5px solid #222;border-radius:99px;text-decoration:none;font-weight:700;margin-top:10px}
+.tx a:hover,.chips button:hover{background:#f3f3f3}.tx .zip{border:1px solid #bdbdbd}
+dialog{border:1.5px solid #222;border-radius:18px;padding:24px 20px;width:min(92vw,400px);text-align:center;color:#222;background:#fff}dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h2{margin:0 0 14px;font-size:1.3rem;line-height:1.4}dialog label{display:block;font-weight:700;margin-bottom:8px}
+dialog input,dialog button,#gof{font:inherit;width:100%;min-height:50px;border-radius:99px;border:1.5px solid #222;background:#fff;color:#222;text-align:center}
+dialog button{margin-top:10px;font-weight:700;cursor:pointer}#dx{border-color:#bdbdbd;font-weight:400}#msg{min-height:1.7em;margin:10px 0 0;font-weight:700}
+#gof{display:none;align-items:center;justify-content:center;text-decoration:none;font-weight:700;margin-top:8px}.yes #gof{display:flex}.yes form,.yes .how{display:none}.how{margin:12px 0 4px}
+#none{margin:30px 0}
+footer{text-align:center;color:#595959;font-size:.95rem;padding:26px 18px 30px;border-top:1px solid #e3e3e3}.fbig{font-size:1.5rem;font-weight:900;letter-spacing:.2em;color:#222}.wm{font-size:.8rem}
+.gohome{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;display:inline-flex;align-items:center;min-height:50px;padding:0 20px;border-radius:99px;border:1.5px solid #222;background:#fff;color:#222;font-weight:700;text-decoration:none}.gohome-sp{height:76px}
+@media(max-width:480px){main{padding:24px 14px}#list{grid-template-columns:1fr}.chips{gap:8px}.chips button{padding:0 13px}}
+@media print{.gohome,.gohome-sp{display:none}}
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="../my.html"><img src="../mark.png" alt="甯"><span class="bn"><b>甯靜馨室</b><small>MayaMylika</small></span></a><span class="sp"></span><a class="back" href="../my.html">← 回到首頁</a></div></header>
+<main>
+ <h1>免費送你</h1>
+ <p class="line">看到喜歡的，記得它是幾號<br>回臉書那篇貼文留言，就有領取密碼</p>
+ <div class="pick"><p>孩子幾年級</p><div class="chips" id="fg"></div></div>
+ <div class="pick"><p>想找哪一種</p><div class="chips" id="fk"></div></div>
+ <div id="list"></div>
+ <p id="none" hidden>這一格還沒有東西，換一個看看</p>
+</main>
+<dialog id="dlg" aria-labelledby="dn"><h2 id="dn"></h2>
+ <form id="pf"><label for="pw">輸入領取密碼</label><input id="pw" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required><button type="submit">送出</button></form>
+ <p id="msg" role="status"></p><a id="gof" href="#"></a>
+ <p class="how">還沒有密碼？<br><span id="hw"></span><br><a id="fb" href="#">去那篇貼文留言</a></p>
+ <button type="button" id="dx">先不用</button></dialog>
+<footer><div class="fbig">甯靜馨室</div><div class="wm">＋−◎★→MayaMylika←★◎−＋</div>© 2026 甯靜馨室</footer>
+<script src="list.js"></script>
+<script>
+(function(){
+ /* 計數：申請好以後，把代號填進這兩個引號中間就會開始算。空白＝完全不計數、不連到外面。 */
+ var COUNT='';
+ /* 每一號各有一組領取密碼：{編號:鎖}，鎖用 make-lock.mjs 產生 */
+ var LOCKS={};
+ var L=window.FREE_LIST,B=window.FREE_BASE||'',box=document.getElementById('list'),st={g:'全部',k:'全部'};
+ var CN=['','一年級','二年級','三年級','四年級','五年級','六年級','七年級','八年級','九年級'];
+ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+ function btn(it,h,c,x,tag){var a=el('a',c,x);a.href=B+h;a.setAttribute('data-tag',tag);a.onclick=function(e){if(!opened[it.no]){e.preventDefault();ask1(it,a);return}hit(it,tag)};if(B)a.target='_blank';return a}
+ L.forEach(function(it){
+  var d=el('article','it');d.id=String(it.no);
+  var m=el('img');m.src=it.img;m.alt=it.name+'的樣子';m.width=480;m.height=360;m.loading='lazy';
+  var t=el('div','tx'),c=el('a','fb','① 去臉書留言「'+it.no+' 號」');c.href=it.post||'../join.html';c.target='_blank';c.rel='noopener';t.append(el('small','',it.kind+'｜'+it.gradeText),el('h2','',it.name),el('p','l',it.line),c,btn(it,it.href,'go','② 🔒 '+it.btn,'free-'+it.no));
+  if(it.zip){var z=btn(it,it.zip,'zip','🔒 '+it.zipText,'free-'+it.no);z.setAttribute('download','');t.append(z)}
+  it.n=el('p','n');it.n.hidden=true;t.insertBefore(it.n,c);if(window.FREE_SAMPLE){it.n.textContent=window.FREE_SAMPLE;it.n.hidden=false}
+  var hd=el('div','hd');hd.append(el('span','no',it.no+' 號'));if(it===L[0])hd.append(el('span','new','最新'));
+  d.append(hd,m,t);box.append(d);it.el=d});
+ function chips(id,key,arr){var p=document.getElementById(id);arr.forEach(function(v){var b=el('button','',v);b.type='button';b.onclick=function(){st[key]=v;show()};b.setAttribute('data-v',v);p.append(b)})}
+ var gs={},ks=[];L.forEach(function(it){it.grade.forEach(function(g){gs[g]=1});if(ks.indexOf(it.kind)<0)ks.push(it.kind)});
+ chips('fg','g',['全部'].concat(CN.filter(function(n,i){return i&&gs[i]}),gs['大人']?['給大人的']:[]));
+ chips('fk','k',['全部'].concat(ks));
+ function show(){var n=0;
+  L.forEach(function(it){var g=st.g==='全部'||(st.g==='給大人的'?it.grade.indexOf('大人')>=0:!it.grade.length||it.grade.indexOf(CN.indexOf(st.g))>=0);
+   var ok=g&&(st.k==='全部'||it.kind===st.k);it.el.hidden=!ok;if(ok)n++});
+  [['fg','g'],['fk','k']].forEach(function(x){document.querySelectorAll('#'+x[0]+' button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===st[x[1]])})});
+  document.getElementById('none').hidden=!!n}
+ function jump(){var h=location.hash.slice(1),e=/^\d+$/.test(h)&&document.getElementById(h);document.querySelectorAll('.hit').forEach(function(x){x.classList.remove('hit')});
+  if(e){st.g=st.k='全部';show();e.classList.add('hit');e.scrollIntoView({block:'start'})}}
+ /* 領取密碼：對了才打得開；這支手機記到關掉分頁為止 */
+ var opened={},want=null,dlg=document.getElementById('dlg'),pw=document.getElementById('pw'),msg=document.getElementById('msg');
+ function hit(it,tag){if(COUNT&&window.goatcounter&&goatcounter.count)goatcounter.count({path:tag,title:it.no+' 號 '+it.name,event:true})}
+ function ask1(it,a){want=[it,a];document.getElementById('dn').textContent=it.no+' 號　'+it.name;document.getElementById('hw').textContent='回臉書那篇貼文，留言「'+it.no+' 號」';document.getElementById('fb').href=it.post||'../join.html';msg.textContent='';pw.value='';dlg.showModal();pw.focus()}
+ function u8(x){return Uint8Array.from(atob(x),function(c){return c.charCodeAt(0)})}
+ function tryPw(no,v){var LOCK=LOCKS[no];if(!LOCK||!window.crypto||!crypto.subtle)return Promise.reject();
+  return crypto.subtle.importKey('raw',new TextEncoder().encode(v.normalize('NFKC').trim().toLowerCase()),'PBKDF2',false,['deriveKey']).then(function(m){return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:u8(LOCK.s),iterations:300000},m,{name:'AES-GCM',length:256},false,['decrypt'])}).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:u8(LOCK.i)},k,u8(LOCK.c))}).then(function(){opened[no]=true;try{sessionStorage.setItem('free-pw-'+no,v)}catch(e){}})}
+ document.getElementById('pf').onsubmit=function(e){e.preventDefault();msg.textContent='看一下…';tryPw(want[0].no,pw.value).then(function(){msg.textContent='密碼對了，按下面打開';var g=document.getElementById('gof'),a=want[1];g.href=a.href;g.target=a.target;g.textContent=a.textContent.replace(/^② 🔒 |^🔒 /,'');g.onclick=function(){hit(want[0],a.getAttribute('data-tag'));dlg.close()};dlg.classList.add('yes')},function(){msg.textContent='密碼不對，再看一次'})};
+ document.getElementById('dx').onclick=function(){dlg.close()};
+ dlg.addEventListener('close',function(){dlg.classList.remove('yes')});
+ L.forEach(function(it){try{var old=sessionStorage.getItem('free-pw-'+it.no);if(old)tryPw(it.no,old).catch(function(){})}catch(e){}});
+ show();jump();addEventListener('hashchange',jump);addEventListener('load',jump);
+ if(COUNT){var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://'+COUNT+'.goatcounter.com/count');document.head.append(s);
+  /* 畫面上的數字＝list.js 的 before（以前就來要過的人）＋ 網站算到的。讀不到就不顯示，不亂寫。 */
+  var ask=function(p,ok){fetch('https://'+COUNT+'.goatcounter.com/counter/'+encodeURIComponent(p)+'.json').then(function(r){return r.status===404?{count:'0'}:r.ok?r.json():Promise.reject()}).then(function(j){ok(+String(j.count).replace(/\D/g,''))}).catch(function(){})};
+  L.forEach(function(it){ask('free-'+it.no,function(c){var t=(it.before||0)+c;if(t){it.n.textContent='已經被拿走 '+t.toLocaleString()+' 次';it.n.hidden=false}})})}
+})();
+</script>
+<!-- 回首頁鈕 v1（每一頁都要有，貼在 </body> 前面；首頁自己不用） -->
+<div class="gohome-sp" aria-hidden="true"></div><a class="gohome" href="../my.html">🏠 回首頁</a>
+</body>
+</html>
