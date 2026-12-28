@@ -220,6 +220,16 @@
     "name": "一年級免費玩 12 款",
     "line": "作文小遊戲，有注音",
     "href": "free/grade1/"
+   },
+   {
+    "name": "作文，先玩一句",
+    "line": "一年級紙骰子、三年級寫開頭",
+    "href": "free/zuowen.html"
+   },
+   {
+    "name": "通分學習單",
+    "line": "先看少哪一塊，只補那一塊",
+    "href": "free/tongfen.html"
    }
   ]
  }
