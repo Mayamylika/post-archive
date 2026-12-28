@@ -22,7 +22,7 @@ header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #
 .bn{display:flex;flex-direction:column;line-height:1.1}.bn b{font-size:1.4rem;font-weight:900;letter-spacing:.14em}.bn small{font-size:12px;color:#595959}
 .sp{flex:1}.back{font-size:1rem;text-decoration:none;white-space:nowrap}
 main{max-width:1000px;margin:0 auto;padding:30px 18px;text-align:center}
-h1{font-size:2.1rem;margin:0 0 6px;letter-spacing:.08em}.line{margin:0;color:#595959}
+h1{font-size:2.1rem;margin:0 0 6px;letter-spacing:.08em}.line{margin:0;color:#595959}.rule{margin:12px 0 0;font-weight:700}
 .pick{margin:18px 0 0}.pick p{margin:0 0 8px;font-weight:700}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .chips button{font:inherit;min-height:46px;padding:0 16px;border-radius:99px;border:1px solid #bdbdbd;background:#fff;color:#222;cursor:pointer}
@@ -56,7 +56,8 @@ footer{text-align:center;color:#595959;font-size:.95rem;padding:26px 18px 30px;b
 <header><div class="bar"><a class="brand" href="../my.html"><img src="../mark.png" alt="甯"><span class="bn"><b>甯靜馨室</b><small>MayaMylika</small></span></a><span class="sp"></span><a class="back" href="../my.html">← 回到首頁</a></div></header>
 <main>
  <h1>免費送你</h1>
- <p class="line">看到喜歡的，去臉書留言，索取密碼<br>記得說你要幾號<br>我教你，我給你好方法</p>
+ <p class="line">想要的，到貼文留言跟我說<br>說你要幾號，索取密碼<br>我教你，我給你好方法</p>
+ <p class="rule">貼文後一個禮拜內贈送<br>之後要再開放，會再通知大家</p>
  <div class="pick"><p>孩子幾年級</p><div class="chips" id="fg"></div></div>
  <div class="pick"><p>想找哪一種</p><div class="chips" id="fk"></div></div>
  <div id="list"></div>
@@ -76,18 +77,23 @@ footer{text-align:center;color:#595959;font-size:.95rem;padding:26px 18px 30px;b
  /* list.js 的 post 空白＝預告：不放臉書按鈕；填了貼文連結就自動換成按鈕 */
  var SOON='貼文出來後，再去留言拿密碼';
  /* 每一號各有一組領取密碼：{編號:鎖}，鎖用 make-lock.mjs 產生 */
- var LOCKS={"5": {"s": "PndW+qV5BSYuPeKAnkyoXQ==", "i": "0vzY7p7uI0kgG4Jd", "c": "ptOa9wWOSXxl4iBBQV76vZKXP5F3Jf7GvpN5dNaxu9yawgO7ok8am/jmlw=="}, "4": {"s": "+kdZyx142dWYI0GYZA/ZhQ==", "i": "L0iREETCMCZ4podW", "c": "znxF5i1ENtyQsDuhycn1iaogw2C75bppncA+eAawi6sDUA8SOOWkA/0LKQyjL0GyuVhdLQiDR7i3sdRNncjR17V69BTuwNmHitYDkZEsvw6q7DgNrd0Prye0fx7U"}, "3": {"s": "n9f0FsuPYYmQvsVMThQ7Ow==", "i": "r4AKNAR/1qRmo/jr", "c": "4IHbtpa9wl1eIlEwcsTnfPauEQCKtSxlJSw4ZT65tcBvGFZIHHb6KabPaA=="}, "2": {"s": "0LOAuKIPSOz7Jk4l7pKvyw==", "i": "UgkzeK0fghgH6sea", "c": "LO60SYTHqPP2N3Zkj6DSa3bHeUsc7s0wQtKbb6o7OyBrvjxfvL/AHRQBKmQyI/Is2unQDtDpaCeEVv0A7A=="}, "1": {"s": "rc2Eek5r83/4HzQgNKHyrw==", "i": "lDhiAcZvfh3gOCWa", "c": "Im6NRTuI2/cYdK57ErzROuU86CoyNExFVhHXbD6DuurtkZsFgqFNlOIzcOuSTMLT2qfuOIvnas7gzHxMdA=="}};
+ var LOCKS={"5": {"s": "xkFofh12qMOg3gTxK6K4rA==", "i": "XaPfTXN9DyB9HE22", "c": "VhEatFFhl2eZ4oZ/UgIs4aVkfQVEecwvrMdgBXA+8Gc1Ye/7wIFYPW5Nbg=="}, "4": {"s": "zk22XyHnc2zWBKtCjfgHOw==", "i": "5I0BJ1Ks4cjmLIiA", "c": "xQ7VWcziMrUpkKrnPGSW+UvCRVtCkU5+fYY5bhzhmBM35f9FW/vd48T0rLDb/U4zdswKBVcQ7DmadfVEDzAw+5hwWPGtHXud0+qLnD8GgLMV3+3pRIR7GW1vgVFq"}, "3": {"s": "IC7hRv7YD4/0m7h23tfZ6g==", "i": "mLRUoqUDFUAJrEe4", "c": "uyzWiK2BRk4/KvJ1CPGLK/WnpgrnvhZqg7TBm10punifJOOZdDLM9/Jgfg=="}, "1": {"s": "LJbYsYtoA+fmCVMODRVc5g==", "i": "Wb75MhaIOH5JzGTb", "c": "7MHiY99pxl1HwMLPgVZFSNwVAL00iyDfQY4djbWkkgO9ntABJv6Aq3e0VQWDS/9ds8NAE6pnfaKork743w=="}};
  var L=window.FREE_LIST,B=window.FREE_BASE||'',box=document.getElementById('list'),st={g:'全部',k:'全部'};
  var CN=['','一年級','二年級','三年級','四年級','五年級','六年級','七年級','八年級','九年級'];
  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
  function btn(it,h,c,x,tag){var a=el('a',c,x);a.href='#'+it.no;a.setAttribute('data-k',h);a.setAttribute('data-tag',tag);a.onclick=function(e){if(!opened[it.no]){e.preventDefault();ask1(it,a);return}a.href=B+opened[it.no][h];hit(it,tag)};if(B)a.target='_blank';return a}
+ /* 送到哪一天：until，沒寫就是貼文日 date 加七天；那天過完（台灣時間）就送完了 */
+ function last(it){return it.until?Date.parse(it.until+'T00:00:00+08:00'):it.post&&it.date?Date.parse(it.date+'T00:00:00+08:00')+7*864e5:0}
+ function gone(it){var t=last(it);return !!t&&Date.now()>=t+864e5}
+ function till(it){var t=last(it);if(!t)return '';var d=new Date(t+288e5);return it.untilText||'送到 '+(d.getUTCMonth()+1)+' 月 '+d.getUTCDate()+' 日'}
+ function free(it){var a=el('a','go',it.btn);a.href=B+it.open;a.target='_blank';a.rel='noopener';a.onclick=function(e){if(gone(it)){e.preventDefault();location.reload();return}hit(it,'free-'+it.no)};return a}
  L.forEach(function(it){
   var d=el('article','it');d.id=String(it.no);
   var m=el('img');m.src=it.img;m.alt=it.name+'的樣子';m.width=480;m.height=360;m.loading='lazy';
-  var t=el('div','tx'),c=it.post?el('a','fb','① 去這篇貼文留言，索取密碼'):el('p','soon',SOON);if(it.post){c.href=it.post;c.target='_blank';c.rel='noopener'}else{var w=el('a','wish','想先要這一個？來許願');w.href='https://www.facebook.com/100090996800482';w.target='_blank';w.rel='noopener';c.append(w)}t.append(el('small','',it.kind+'｜'+it.gradeText),el('h2','',it.name),el('p','l',it.line),el('p','q',it.post?it.ask:''),c);if(it.btn)t.append(btn(it,'go','go',(it.post?'② 🔒 ':'🔒 ')+it.btn,'free-'+it.no));
-  if(it.zipText){var z=btn(it,'zip','zip','🔒 '+it.zipText,'free-'+it.no);z.setAttribute('download','');t.append(z)}
+  var t=el('div','tx'),g=gone(it),c=g?el('p','soon','這次送完了，下次開放再通知'):it.open?el('p','soon','不用密碼，點了就打開'):it.post?el('a','fb','① 去這篇貼文留言，索取密碼'):el('p','soon',SOON);if(g||it.open){}else if(it.post){c.href=it.post;c.target='_blank';c.rel='noopener'}else{var w=el('a','wish','想先要這一個？來許願');w.href='https://www.facebook.com/100090996800482';w.target='_blank';w.rel='noopener';c.append(w)}t.append(el('small','',it.kind+'｜'+it.gradeText),el('h2','',it.name),el('p','l',it.line),el('p','q',it.post&&!it.open&&!g?it.ask:''),c);if(!g&&till(it)&&!it.open)t.insertBefore(el('p','n',till(it)),c);if(g){}else if(it.open)t.append(free(it));else if(it.btn)t.append(btn(it,'go','go',(it.post?'② 🔒 ':'🔒 ')+it.btn,'free-'+it.no));
+  if(it.zipText&&!g){var z=btn(it,'zip','zip','🔒 '+it.zipText,'free-'+it.no);z.setAttribute('download','');t.append(z)}
   it.n=el('p','n');it.n.hidden=true;t.insertBefore(it.n,c);if(window.FREE_SAMPLE){it.n.textContent=window.FREE_SAMPLE;it.n.hidden=false}
-  var hd=el('div','hd');hd.append(el('span','no',it.no+' 號'));if(!it.post)hd.append(el('span','new','預告'));else if(it===L.filter(function(x){return x.post})[0])hd.append(el('span','new','最新'));
+  var hd=el('div','hd');hd.append(el('span','no',it.no+' 號'));if(g||it.open)hd.append(el('span','new',g?'送完了':till(it)||'直接拿'));else if(!it.post)hd.append(el('span','new','預告'));else if(it===L.filter(function(x){return x.post&&!x.open&&!gone(x)})[0])hd.append(el('span','new','最新'));
   d.append(hd,m,t);box.append(d);it.el=d});
  function chips(id,key,arr){var p=document.getElementById(id);arr.forEach(function(v){var b=el('button','',v);b.type='button';b.onclick=function(){st[key]=v;show()};b.setAttribute('data-v',v);p.append(b)})}
  var gs={},ks=[];L.forEach(function(it){it.grade.forEach(function(g){gs[g]=1});if(ks.indexOf(it.kind)<0)ks.push(it.kind)});
