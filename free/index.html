@@ -56,7 +56,7 @@ footer{text-align:center;color:#595959;font-size:.95rem;padding:26px 18px 30px;b
 <header><div class="bar"><a class="brand" href="../my.html"><img src="../mark.png" alt="甯"><span class="bn"><b>甯靜馨室</b><small>MayaMylika</small></span></a><span class="sp"></span><a class="back" href="../my.html">← 回到首頁</a></div></header>
 <main>
  <h1>免費送你</h1>
- <p class="line">看到喜歡的，記得它是幾號<br>到臉書那篇貼文跟我說說看<br>我教你，我給你好方法</p>
+ <p class="line">看到喜歡的，記得它是幾號<br>到臉書那篇貼文留言說說看<br>我教你，我給你好方法</p>
  <div class="pick"><p>孩子幾年級</p><div class="chips" id="fg"></div></div>
  <div class="pick"><p>想找哪一種</p><div class="chips" id="fk"></div></div>
  <div id="list"></div>
@@ -74,16 +74,16 @@ footer{text-align:center;color:#595959;font-size:.95rem;padding:26px 18px 30px;b
  /* 計數：申請好以後，把代號填進這兩個引號中間就會開始算。空白＝完全不計數、不連到外面。 */
  var COUNT='';
  /* 每一號各有一組領取密碼：{編號:鎖}，鎖用 make-lock.mjs 產生 */
- var LOCKS={};
+ var LOCKS={"5": {"s": "hD86CHJbq0uWAjmDfjjkkA==", "i": "jeOZdew6vDJruuKF", "c": "AbVAR2iYnM14MdkADpkYRL5UrCt+DRJOf+6S+ZLHNysRqXmQe2crRZIOtA=="}, "4": {"s": "rKvYjoTw9iMYluTanzNysQ==", "i": "5adnGKcKE+Dwk2YE", "c": "Of2KLWsj62+qmp+3ADjZSYjJAoN8QMGTJedDoafUUhOwbPLvDZcJSWigQe1ddU1cGSpVBulpuO++nnaKPbIp9Ws3kgyDeomb1CqMXepzSa9mjK6OiLyWgJ93+/8B"}, "3": {"s": "/GbEQM5GhV3OsHk5p9Leew==", "i": "R9g4/k5c3cBzyivH", "c": "JrD+SPI3eRVJAsAMVm4h6ShqkNCEyfmSiJsBO3ahjMzrSedRhX8Kgcbwvw=="}, "2": {"s": "pijbYpRTEzGb2vrEudz2fg==", "i": "ohjbuTfEQpCKD7jS", "c": "w1NGla2J6uaME2b+x2YPgU0Hwju4ZC7bZC85RphgqgvRB4UOojtnqMY+iXmJbRjz1G1NXTtLCeVZNlxfnQ=="}, "1": {"s": "AI2ykkgfpF9R8wR8ibVMvw==", "i": "/FiebQ2qyBGIcM6r", "c": "WxqsIOH714bE/Ax0cRggoBKnK3cXvEBUWcmHmI9tWEr4D/HZMxHDsL8DlQ0T3mJEfbRwQyhRNbd9MMHAcw=="}};
  var L=window.FREE_LIST,B=window.FREE_BASE||'',box=document.getElementById('list'),st={g:'全部',k:'全部'};
  var CN=['','一年級','二年級','三年級','四年級','五年級','六年級','七年級','八年級','九年級'];
  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
- function btn(it,h,c,x,tag){var a=el('a',c,x);a.href=B+h;a.setAttribute('data-tag',tag);a.onclick=function(e){if(!opened[it.no]){e.preventDefault();ask1(it,a);return}hit(it,tag)};if(B)a.target='_blank';return a}
+ function btn(it,h,c,x,tag){var a=el('a',c,x);a.href='#'+it.no;a.setAttribute('data-k',h);a.setAttribute('data-tag',tag);a.onclick=function(e){if(!opened[it.no]){e.preventDefault();ask1(it,a);return}a.href=B+opened[it.no][h];hit(it,tag)};if(B)a.target='_blank';return a}
  L.forEach(function(it){
   var d=el('article','it');d.id=String(it.no);
   var m=el('img');m.src=it.img;m.alt=it.name+'的樣子';m.width=480;m.height=360;m.loading='lazy';
-  var t=el('div','tx'),c=el('a','fb','① 去臉書跟我聊聊');c.href=it.post||'../join.html';c.target='_blank';c.rel='noopener';t.append(el('small','',it.kind+'｜'+it.gradeText),el('h2','',it.name),el('p','l',it.line),el('p','q',it.ask),c,btn(it,it.href,'go','② 🔒 '+it.btn,'free-'+it.no));
-  if(it.zip){var z=btn(it,it.zip,'zip','🔒 '+it.zipText,'free-'+it.no);z.setAttribute('download','');t.append(z)}
+  var t=el('div','tx'),c=el('a','fb','① 去臉書跟我聊聊');c.href=it.post||'../join.html';c.target='_blank';c.rel='noopener';t.append(el('small','',it.kind+'｜'+it.gradeText),el('h2','',it.name),el('p','l',it.line),el('p','q',it.ask),c,btn(it,'go','go','② 🔒 '+it.btn,'free-'+it.no));
+  if(it.zipText){var z=btn(it,'zip','zip','🔒 '+it.zipText,'free-'+it.no);z.setAttribute('download','');t.append(z)}
   it.n=el('p','n');it.n.hidden=true;t.insertBefore(it.n,c);if(window.FREE_SAMPLE){it.n.textContent=window.FREE_SAMPLE;it.n.hidden=false}
   var hd=el('div','hd');hd.append(el('span','no',it.no+' 號'));if(it===L[0])hd.append(el('span','new','最新'));
   d.append(hd,m,t);box.append(d);it.el=d});
@@ -104,8 +104,8 @@ footer{text-align:center;color:#595959;font-size:.95rem;padding:26px 18px 30px;b
  function ask1(it,a){want=[it,a];document.getElementById('dn').textContent=it.no+' 號　'+it.name;document.getElementById('hw').textContent=it.ask;document.getElementById('fb').href=it.post||'../join.html';msg.textContent='';pw.value='';dlg.showModal();pw.focus()}
  function u8(x){return Uint8Array.from(atob(x),function(c){return c.charCodeAt(0)})}
  function tryPw(no,v){var LOCK=LOCKS[no];if(!LOCK||!window.crypto||!crypto.subtle)return Promise.reject();
-  return crypto.subtle.importKey('raw',new TextEncoder().encode(v.normalize('NFKC').trim().toLowerCase()),'PBKDF2',false,['deriveKey']).then(function(m){return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:u8(LOCK.s),iterations:300000},m,{name:'AES-GCM',length:256},false,['decrypt'])}).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:u8(LOCK.i)},k,u8(LOCK.c))}).then(function(){opened[no]=true;try{sessionStorage.setItem('free-pw-'+no,v)}catch(e){}})}
- document.getElementById('pf').onsubmit=function(e){e.preventDefault();msg.textContent='看一下…';tryPw(want[0].no,pw.value).then(function(){msg.textContent='密碼對了，按下面打開';var g=document.getElementById('gof'),a=want[1];g.href=a.href;g.target=a.target;g.textContent=a.textContent.replace(/^② 🔒 |^🔒 /,'');g.onclick=function(){hit(want[0],a.getAttribute('data-tag'));dlg.close()};dlg.classList.add('yes')},function(){msg.textContent='密碼不對，再看一次'})};
+  return crypto.subtle.importKey('raw',new TextEncoder().encode(v.normalize('NFKC').trim().toLowerCase()),'PBKDF2',false,['deriveKey']).then(function(m){return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:u8(LOCK.s),iterations:300000},m,{name:'AES-GCM',length:256},false,['decrypt'])}).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:u8(LOCK.i)},k,u8(LOCK.c))}).then(function(d){opened[no]=JSON.parse(new TextDecoder().decode(d));try{sessionStorage.setItem('free-pw-'+no,v)}catch(e){}})}
+ document.getElementById('pf').onsubmit=function(e){e.preventDefault();msg.textContent='看一下…';tryPw(want[0].no,pw.value).then(function(){msg.textContent='密碼對了，按下面打開';var g=document.getElementById('gof'),a=want[1];g.href=B+opened[want[0].no][a.getAttribute('data-k')];g.target=a.target;if(a.hasAttribute('download'))g.setAttribute('download','');else g.removeAttribute('download');g.textContent=a.textContent.replace(/^② 🔒 |^🔒 /,'');g.onclick=function(){hit(want[0],a.getAttribute('data-tag'));dlg.close()};dlg.classList.add('yes')},function(){msg.textContent='密碼不對，再看一次'})};
  document.getElementById('dx').onclick=function(){dlg.close()};
  dlg.addEventListener('close',function(){dlg.classList.remove('yes')});
  L.forEach(function(it){try{var old=sessionStorage.getItem('free-pw-'+it.no);if(old)tryPw(it.no,old).catch(function(){})}catch(e){}});
