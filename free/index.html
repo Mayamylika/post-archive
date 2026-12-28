@@ -56,7 +56,7 @@ footer{text-align:center;color:#595959;font-size:.95rem;padding:26px 18px 30px;b
 <header><div class="bar"><a class="brand" href="../my.html"><img src="../mark.png" alt="甯"><span class="bn"><b>甯靜馨室</b><small>MayaMylika</small></span></a><span class="sp"></span><a class="back" href="../my.html">← 回到首頁</a></div></header>
 <main>
  <h1>免費送你</h1>
- <p class="line">看到喜歡的，記得它是幾號<br>到臉書那篇貼文留言說說看<br>我教你，我給你好方法</p>
+ <p class="line">看到喜歡的，記得它是幾號<br>回臉書那篇貼文，留言說說看<br>我教你，我給你好方法</p>
  <div class="pick"><p>孩子幾年級</p><div class="chips" id="fg"></div></div>
  <div class="pick"><p>想找哪一種</p><div class="chips" id="fk"></div></div>
  <div id="list"></div>
@@ -74,7 +74,7 @@ footer{text-align:center;color:#595959;font-size:.95rem;padding:26px 18px 30px;b
  /* 計數：申請好以後，把代號填進這兩個引號中間就會開始算。空白＝完全不計數、不連到外面。 */
  var COUNT='';
  /* 每一號各有一組領取密碼：{編號:鎖}，鎖用 make-lock.mjs 產生 */
- var LOCKS={"5": {"s": "hD86CHJbq0uWAjmDfjjkkA==", "i": "jeOZdew6vDJruuKF", "c": "AbVAR2iYnM14MdkADpkYRL5UrCt+DRJOf+6S+ZLHNysRqXmQe2crRZIOtA=="}, "4": {"s": "rKvYjoTw9iMYluTanzNysQ==", "i": "5adnGKcKE+Dwk2YE", "c": "Of2KLWsj62+qmp+3ADjZSYjJAoN8QMGTJedDoafUUhOwbPLvDZcJSWigQe1ddU1cGSpVBulpuO++nnaKPbIp9Ws3kgyDeomb1CqMXepzSa9mjK6OiLyWgJ93+/8B"}, "3": {"s": "/GbEQM5GhV3OsHk5p9Leew==", "i": "R9g4/k5c3cBzyivH", "c": "JrD+SPI3eRVJAsAMVm4h6ShqkNCEyfmSiJsBO3ahjMzrSedRhX8Kgcbwvw=="}, "2": {"s": "pijbYpRTEzGb2vrEudz2fg==", "i": "ohjbuTfEQpCKD7jS", "c": "w1NGla2J6uaME2b+x2YPgU0Hwju4ZC7bZC85RphgqgvRB4UOojtnqMY+iXmJbRjz1G1NXTtLCeVZNlxfnQ=="}, "1": {"s": "AI2ykkgfpF9R8wR8ibVMvw==", "i": "/FiebQ2qyBGIcM6r", "c": "WxqsIOH714bE/Ax0cRggoBKnK3cXvEBUWcmHmI9tWEr4D/HZMxHDsL8DlQ0T3mJEfbRwQyhRNbd9MMHAcw=="}};
+ var LOCKS={"5": {"s": "zlyI1QSVfAs4kDJvzEtbAQ==", "i": "02/FRWlnaS9X5F1h", "c": "2Qm1m40Sw6vWiE+z01wsf5OaGsVVYD9WxFISHKNWpMWO7gHiQ3BDEetRzA=="}, "4": {"s": "w7MogPdU6M1RQoIM3D5amQ==", "i": "sMcGRbyxm5lN8hFJ", "c": "1wNdghO0pQpW+uh78kEsUid+zcqA6WOBQoP5Z//3sOST6iIw+zWyE7YzGGkGI/C3aG6BWySbrw/hiynMMPo32WjkFgANnrfuxurLhk1rxkTUZ2E+OlaKiTz/qYfh"}, "3": {"s": "lvPEVsuunWs3wpIANQUlvQ==", "i": "1fRprUAi8PeGG6tY", "c": "5r9ghQGsYpd7dfw+gg7sTkEwtkCXGPv0U0RYymwnjcJGdnGXbJ1fso+nSA=="}, "2": {"s": "FvKpmYFgTJMIhwFV9iGqSA==", "i": "ZQ0NUgzLbG+I5Y+n", "c": "ziNmAQvE/cT/IqB/csjjVSmcg+sZM/wGUhjFPc+5W4+QxoVK/syHqfYK0fTwUtwMl6/NBhGGmUQON0qE9A=="}, "1": {"s": "2sErsFE2iDbXX9VdlrsqcA==", "i": "15BNVOnNcgbdFt1c", "c": "d5IkxrfXaVSjGl7suWsY/ctivVbfGAtIoYpn5enWKomDLpUEuasfaHyZagwexo1untcbea5A3JBs59Eiug=="}};
  var L=window.FREE_LIST,B=window.FREE_BASE||'',box=document.getElementById('list'),st={g:'全部',k:'全部'};
  var CN=['','一年級','二年級','三年級','四年級','五年級','六年級','七年級','八年級','九年級'];
  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
